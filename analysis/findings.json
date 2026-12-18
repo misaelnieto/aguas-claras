@@ -1,0 +1,236 @@
+{
+  "findings": [
+    {
+      "id": "F001",
+      "claim": "La nueva Ley General de Aguas prohíbe el corte total del suministro por falta de pago y obliga a entregar un mínimo vital.",
+      "quote": "Los organismos operadores no podrán suspender totalmente el suministro de agua potable y el servicio de saneamiento por falta de pago; en todo caso, deben suministrar la cantidad mínima para el consumo humano básico.",
+      "doc": "LGAg.pdf",
+      "page": 5,
+      "category": "sanciones",
+      "severity": "alta",
+      "explanation": "Cambia la lógica sancionadora: limita la suspensión que la Ley de Aguas Nacionales prevé por adeudos y antepone el mínimo vital. Crea tensión entre ambas leyes y afecta la recuperación de cuotas en organismos operadores de entidades como Baja California.",
+      "verified": true
+    },
+    {
+      "id": "F002",
+      "claim": "La autoridad puede disminuir o cancelar volúmenes concesionados si existe riesgo de disponibilidad para consumo humano o doméstico.",
+      "quote": "En caso de que exista riesgo de disponibilidad de agua para consumo humano o doméstico, \"la Autoridad del Agua\", previa valoración técnica e información oportuna a las personas usuarias, disminuirá o cancelará el volumen de agua concesionada",
+      "doc": "LAN.pdf",
+      "page": 10,
+      "category": "concesiones",
+      "severity": "alta",
+      "explanation": "Introduce una potestad discrecional que subordina los títulos a la disponibilidad y al uso humano. En la cuenca del río Colorado y en Baja California, región de estrés hídrico, los concesionarios quedan expuestos a reducción o cancelación aunque su título esté vigente.",
+      "verified": true
+    },
+    {
+      "id": "F003",
+      "claim": "Los títulos de concesión o asignación no garantizan la existencia ni la invariabilidad del volumen de agua.",
+      "quote": "La concesión, asignación y sus prórrogas se entenderán otorgadas sin perjuicio de los derechos de terceros inscritos en el Registro Público Nacional del Agua y no garantizan la existencia o invariabilidad del volumen de agua concesionada o asignada.",
+      "doc": "LAN.pdf",
+      "page": 50,
+      "category": "concesiones",
+      "severity": "alta",
+      "explanation": "Refuerza que el derecho concesional es de aprovechamiento condicionado, no de propiedad sobre un caudal fijo. Para Baja California implica que la seguridad jurídica del título no cubre la disponibilidad futura de la cuenca del Colorado.",
+      "verified": true
+    },
+    {
+      "id": "F004",
+      "claim": "La reasignación de volúmenes se resuelve en un procedimiento expedito de 20 días hábiles.",
+      "quote": "“La Autoridad del Agua” resolverá mediante procedimientos expeditos, en un plazo que no exceda de 20 días hábiles, la reasignación de volúmenes",
+      "doc": "LAN.pdf",
+      "page": 62,
+      "category": "concesiones",
+      "severity": "media",
+      "explanation": "El decreto sustituye la transmisión libre por una reasignación administrativa sujeta a plazos y supuestos tasados. Agiliza cambios ligados a transmisión de propiedad, fusión, escisión o sucesión, pero traslada el control a la autoridad.",
+      "verified": true,
+      "page_corrected": true
+    },
+    {
+      "id": "F005",
+      "claim": "Los derechos concesionales no son transmisibles; solo procede la reasignación de derechos preferentes.",
+      "quote": "Los derechos amparados en las concesiones y asignaciones no serán objeto de transmisión. Los derechos preferentes derivados de la transmisión de propiedad",
+      "doc": "LAN.pdf",
+      "page": 47,
+      "category": "concesiones",
+      "severity": "media",
+      "explanation": "Hay tensión entre la prohibición de transmisión y el nuevo mecanismo de reasignación del artículo 37 BIS 1. La ley distingue entre transmitir el título y obtener un nuevo título por reasignación de volúmenes.",
+      "verified": true
+    },
+    {
+      "id": "F006",
+      "claim": "La afectación al caudal mínimo ecológico es causa para negar concesiones o permisos.",
+      "quote": "Cuando afecte el caudal mínimo ecológico, que forma parte del Uso Ambiental al que se refiere la Fracción LIV del Artículo 3 de la presente Ley",
+      "doc": "LAN.pdf",
+      "page": 58,
+      "category": "otro",
+      "severity": "alta",
+      "explanation": "Eleva el caudal ecológico a límite frente a nuevas concesiones, pero su contenido depende de la definición de Uso Ambiental y de reglamentos regionales. En cuencas deficitarias puede restringir trasvases y nuevos aprovechamientos.",
+      "verified": true
+    },
+    {
+      "id": "F007",
+      "claim": "El Ejecutivo puede decretar vedas ante sobreexplotación, sequía o escasez extrema.",
+      "quote": "El Ejecutivo Federal podrá expedir Decretos para el establecimiento de Zonas de Veda para la explotación, uso o aprovechamiento de aguas nacionales, en casos de sobreexplotación de las aguas nacionales",
+      "doc": "LAN.pdf",
+      "page": 63,
+      "category": "vedas",
+      "severity": "alta",
+      "explanation": "La veda se ancla a condiciones hídricas y no requiere una reforma legal. Por su carácter general, puede cubrir acuíferos o cuencas de Baja California sin mención expresa a esa entidad, cerrando nuevas solicitudes de agua.",
+      "verified": true
+    },
+    {
+      "id": "F008",
+      "claim": "Los trasvases entre cuencas quedan sujetos a regulación del Estado, sin desarrollo en la LGA.",
+      "quote": "Los usos del agua en las cuencas hidrológicas, incluyendo los acuíferos y los trasvases entre cuencas, deben ser regulados por el Estado",
+      "doc": "LAN.pdf",
+      "page": 38,
+      "category": "trasvases",
+      "severity": "media",
+      "explanation": "Es la previsión más directa sobre trasvases en el corpus. No establece un régimen especial para cuencas transfronterizas como el Colorado ni un reparto entre estados; la Ley General de Aguas, centrada en el derecho humano, no los desarrolla.",
+      "verified": true,
+      "page_corrected": true
+    },
+    {
+      "id": "F009",
+      "claim": "El incumplimiento de medidas correctivas puede generar clausura temporal o definitiva.",
+      "quote": "Clausura temporal o definitiva, total o parcial cuando la persona infractora no haya cumplido con las medidas correctivas o de urgente aplicación en los plazos y condiciones impuestas por “la Autoridad del Agua”",
+      "doc": "LAN.pdf",
+      "page": 107,
+      "category": "sanciones",
+      "severity": "alta",
+      "explanation": "El decreto añade la clausura como sanción autónoma vinculada al incumplimiento de medidas, además de multas y revocación. Endurece la ejecución frente a usuarios que no corrijan extracciones o descargas irregulares.",
+      "verified": true
+    },
+    {
+      "id": "F010",
+      "claim": "Se tipifica penalmente el traslado doloso de aguas nacionales extraídas ilegalmente con fines de lucro.",
+      "quote": "A quien dolosamente traslade aguas nacionales con fines de lucro, a sabiendas de que dichas aguas fueron extraídas de manera ilegal se le sancionará de la siguiente manera",
+      "doc": "LAN.pdf",
+      "page": 109,
+      "category": "sanciones",
+      "severity": "alta",
+      "explanation": "Es una tipificación penal nueva en el Título Décimo. Puede alcanzar a intermediarios y compradores de agua en regiones con mercados informales, incluida la frontera de Baja California, si no verifican el origen del recurso.",
+      "verified": true
+    },
+    {
+      "id": "F011",
+      "claim": "Se castiga con prisión a la persona servidora pública que otorgue títulos o prórrogas a cambio de un beneficio.",
+      "quote": "Se le impondrán de dos a catorce años de prisión y multa de cuatrocientas a cuatro mil Unidades de Medida y Actualización a la persona servidora pública que otorgue concesiones, asignaciones, prórrogas, permisos o registre títulos",
+      "doc": "LAN.pdf",
+      "page": 110,
+      "category": "sanciones",
+      "severity": "alta",
+      "explanation": "Añade responsabilidad penal específica por corrupción en el otorgamiento de títulos. Refuerza el control sobre concesiones y reasignaciones, pero exige probar el beneficio indebido para la persona funcionaria o terceros vinculados.",
+      "verified": true
+    },
+    {
+      "id": "F012",
+      "claim": "Los trámites pendientes al publicarse el decreto se resuelven conforme a la normatividad vigente al momento de su presentación.",
+      "quote": "Los trámites que se encuentren pendientes de resolución por parte de la Comisión Nacional del Agua al momento de la publicación del presente Decreto, se resolverán en términos de la normatividad vigente al momento de su presentación.",
+      "doc": "DOF-2025-12-11-decreto-agua.pdf",
+      "page": 51,
+      "category": "transicion",
+      "severity": "media",
+      "explanation": "La regla de transición aplica el régimen anterior a expedientes ya iniciados, mientras los nuevos se rigen por la LGA y la LAN reformada. En periodos de reforma esto genera coexistencia de criterios sobre concesiones y títulos.",
+      "verified": true
+    },
+    {
+      "id": "F013",
+      "claim": "Las entidades federativas deben armonizar su legislación con la LGA en 180 días naturales.",
+      "quote": "Las entidades federativas deben armonizar sus disposiciones jurídicas con lo dispuesto en la presente Ley, en un plazo que no exceda de ciento ochenta días naturales a partir de su entrada en vigor.",
+      "doc": "LGAg.pdf",
+      "page": 15,
+      "category": "transicion",
+      "severity": "media",
+      "explanation": "La armonización local incluye a Baja California y puede afectar servicios municipales de agua y saneamiento. Mientras no se armonice, persiste la duda sobre qué ley local aplica en la prestación de servicios.",
+      "verified": true
+    },
+    {
+      "id": "F014",
+      "claim": "El libre alumbramiento de aguas del subsuelo puede limitarse por interés público o afectación a otros aprovechamientos.",
+      "quote": "Las aguas del subsuelo pueden ser libremente alumbradas mediante obras artificiales y apropiarse por el dueño del terreno, pero cuando lo exija el interés público o se afecten otros aprovechamientos, el Ejecutivo Federal podrá reglamentar su extracción y utilización",
+      "doc": "CPEUM.pdf",
+      "page": 34,
+      "category": "vedas",
+      "severity": "media",
+      "explanation": "Es la base constitucional de las vedas y zonas reglamentadas. La LAN reformada amplía los supuestos para suspender el libre alumbramiento, incluidos conos de abatimiento o afectaciones a personas, lo que da sustento constitucional a esas restricciones.",
+      "verified": true
+    },
+    {
+      "id": "F015",
+      "claim": "La LGA crea una Estrategia Nacional Hídrica aprobada por la Secretaría, sin aclarar su relación con el Programa Nacional Hídrico de la LAN.",
+      "quote": "La Estrategia Nacional será elaborada por la Comisión, en colaboración con el Instituto Mexicano de Tecnología del Agua y aprobada por la Secretaría",
+      "doc": "LGAg.pdf",
+      "page": 11,
+      "category": "otro",
+      "severity": "media",
+      "explanation": "La LAN mantiene un Programa Nacional Hídrico aprobado por el Ejecutivo, mientras la LGA introduce otra estrategia aprobada por la Secretaría. No se define jerarquía entre ambos instrumentos, lo que puede producir metas hídricas duplicadas o contradictorias.",
+      "verified": true
+    }
+  ],
+  "metadata": {
+    "project": "Aguas Claras",
+    "phase": "F2",
+    "model": "subq-savant-1.4",
+    "provider": "subq",
+    "api_base_url": "https://api.subq.ai/v1",
+    "mode": "text_fallback",
+    "timestamp": "2026-12-18T22:23:49.286Z",
+    "duration_ms": 223790,
+    "usage": {
+      "prompt_tokens": 836004,
+      "completion_tokens": 15525,
+      "total_tokens": 851529,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 12958
+      }
+    },
+    "corpus_estimate": {
+      "input_chars": 2854205,
+      "approx_input_tokens": 713551
+    },
+    "documents": [
+      {
+        "file": "CPEUM.pdf",
+        "title": "Constitución Política de los Estados Unidos Mexicanos",
+        "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
+        "pages": 416,
+        "bytes": 3146661,
+        "sha256": "cefb525ae8dfc97a7da40597d2ee918fe254d4bfce88301ff3c9959ced9e6e65"
+      },
+      {
+        "file": "LAN.pdf",
+        "title": "Ley de Aguas Nacionales",
+        "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LAN.pdf",
+        "pages": 131,
+        "bytes": 1352482,
+        "sha256": "4ef50d6b4b3a6ad0378720c5d49463b4f17d70d9de39f895ed5dae4d2e21736d"
+      },
+      {
+        "file": "DOF-2025-12-11-decreto-agua.pdf",
+        "title": "Decreto DOF 11/12/2025 (LGA y reformas a la LAN)",
+        "url": "https://dof.gob.mx/abrirPDF.php?archivo=11122025-MAT.pdf&anio=2025&repo=repositorio/",
+        "pages": 332,
+        "bytes": 6255640,
+        "sha256": "b2043e6c3010d9f698fdd41ba951ccc5486246d592602e022ded8074767e9d37"
+      },
+      {
+        "file": "LGAg.pdf",
+        "title": "Ley General de Aguas",
+        "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGAg.pdf",
+        "pages": 15,
+        "bytes": 310018,
+        "sha256": "025de5f30e5b2b422e8654f9470ddefda03486c72a732489146cfe09065d5409"
+      }
+    ],
+    "returned_findings": 15,
+    "verified_findings": 15,
+    "discarded_findings": 0,
+    "page_corrected": 2,
+    "discarded": [],
+    "warnings": []
+  }
+}

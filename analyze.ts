@@ -55,7 +55,7 @@ const CORPUS_DIR = "corpus";
 const MANIFEST_PATH = path.join(CORPUS_DIR, "manifest.json");
 const DEFAULT_OUTPUT = path.join("analysis", "findings.json");
 const REQUEST_TIMEOUT_MS = Number(process.env.REQUEST_TIMEOUT_MS ?? 20 * 60 * 1000);
-const MAX_OUTPUT_TOKENS = 16_000;
+const MAX_OUTPUT_TOKENS = 64_000;
 
 const CATEGORIES = ["concesiones", "vedas", "trasvases", "sanciones", "transicion", "otro"] as const;
 const SEVERITIES = ["alta", "media", "baja"] as const;
@@ -254,6 +254,12 @@ function redact(text: string, secret: string): string {
   return secret ? text.split(secret).join("[REDACTED]") : text;
 }
 
+function describeUsage(usage: Usage | null): string {
+  if (!usage) return "sin usage";
+  const reasoning = (usage.completion_tokens_details as { reasoning_tokens?: number } | undefined)?.reasoning_tokens;
+  return `prompt=${usage.prompt_tokens ?? "n/d"}, completion=${usage.completion_tokens ?? "n/d"}, reasoning=${reasoning ?? "n/d"}`;
+}
+
 async function chat(messages: unknown[], maxTokens = MAX_OUTPUT_TOKENS): Promise<{ content: string; usage: Usage | null }> {
   const provider = providerConfig();
 
@@ -269,7 +275,10 @@ async function chat(messages: unknown[], maxTokens = MAX_OUTPUT_TOKENS): Promise
         model: provider.model,
         messages,
         max_tokens: maxTokens,
-        temperature: 0.2,
+        // Streaming evita que la conexion se caiga en requests largas.
+        stream: true,
+        // Parametro propio de SubQ; no se envia al gateway de Vercel.
+        ...(provider.name === "subq" ? { reasoning_effort: "low" } : {}),
       }),
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
@@ -278,29 +287,72 @@ async function chat(messages: unknown[], maxTokens = MAX_OUTPUT_TOKENS): Promise
     throw new GatewayError(0, `No se pudo conectar con la API (${provider.baseUrl}): ${redact(message, provider.apiKey)}`);
   }
 
-  const bodyText = await response.text();
   if (!response.ok) {
+    const bodyText = await response.text();
     throw new GatewayError(
       response.status,
       `La API respondio HTTP ${response.status}: ${redact(bodyText.slice(0, 1200), provider.apiKey)}`,
     );
   }
 
-  let payload: {
-    choices?: Array<{ message?: { content?: unknown }; finish_reason?: string }>;
-    usage?: Usage;
-  };
-  try {
-    payload = JSON.parse(bodyText);
-  } catch {
-    throw new GatewayError(response.status, `El gateway devolvio una respuesta que no es JSON: ${bodyText.slice(0, 500)}`);
+  const reader = response.body?.getReader();
+  if (!reader) {
+    throw new GatewayError(response.status, "La API no devolvio cuerpo en la respuesta.");
   }
 
-  const content = payload.choices?.[0]?.message?.content;
-  if (typeof content !== "string" || content.trim() === "") {
-    throw new GatewayError(response.status, "El gateway devolvio una respuesta vacia (sin choices[0].message.content).");
+  let content = "";
+  let usage: Usage | null = null;
+  let finishReason: string | null = null;
+  const decoder = new TextDecoder();
+  let buffer = "";
+
+  const handleLine = (line: string) => {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith("data:")) return;
+    const data = trimmed.slice(5).trim();
+    if (data === "" || data === "[DONE]") return;
+    let chunk: {
+      choices?: Array<{ delta?: { content?: unknown }; finish_reason?: string | null }>;
+      usage?: Usage;
+    };
+    try {
+      chunk = JSON.parse(data);
+    } catch {
+      return; // fragmento SSE incompleto o no-JSON: se ignora
+    }
+    if (chunk.usage) usage = chunk.usage;
+    const choice = chunk.choices?.[0];
+    if (choice?.finish_reason) finishReason = choice.finish_reason;
+    if (typeof choice?.delta?.content === "string") content += choice.delta.content;
+  };
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      let newline = buffer.indexOf("\n");
+      while (newline !== -1) {
+        handleLine(buffer.slice(0, newline));
+        buffer = buffer.slice(newline + 1);
+        newline = buffer.indexOf("\n");
+      }
+    }
+    if (buffer.trim() !== "") handleLine(buffer);
+  } catch (error) {
+    throw new GatewayError(
+      0,
+      `La conexion se corto mientras se leia la respuesta (${describeUsage(usage)}): ${(error as Error).message}`,
+    );
   }
-  return { content, usage: payload.usage ?? null };
+
+  if (content.trim() === "") {
+    throw new GatewayError(
+      response.status,
+      `La API devolvio una respuesta vacia (finish_reason=${finishReason ?? "n/d"}; ${describeUsage(usage)}).`,
+    );
+  }
+  return { content, usage };
 }
 
 // ---------------------------------------------------------------------------
@@ -516,9 +568,9 @@ async function main(): Promise<void> {
     try {
       result = await requestFindings(nativeMessages(documents));
     } catch (error) {
-      if (error instanceof GatewayError && error.status === 400 && forcedMode !== "native") {
+      if (error instanceof GatewayError && [400, 413, 415].includes(error.status) && forcedMode !== "native") {
         process.stderr.write(
-          "  El gateway rechazo los PDFs nativos (HTTP 400). Fallback a texto extraido con marcadores de pagina...\n",
+          `  La API rechazo los PDFs nativos (HTTP ${error.status}). Fallback a texto extraido con marcadores de pagina...\n`,
         );
         mode = "text_fallback";
         process.stderr.write(`[2/5] Construyendo request de texto (${documents.length} documentos)...\n`);
