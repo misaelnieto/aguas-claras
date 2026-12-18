@@ -1,0 +1,41 @@
+﻿{
+    "fetched_at":  "2026-12-18T13:14:50.9583324-08:00",
+    "sources":  [
+                    {
+                        "file":  "CPEUM.pdf",
+                        "title":  "Constitución Política de los Estados Unidos Mexicanos",
+                        "url":  "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
+                        "bytes":  3146661,
+                        "sha256":  "cefb525ae8dfc97a7da40597d2ee918fe254d4bfce88301ff3c9959ced9e6e65",
+                        "status":  "ok",
+                        "firstLine":  "%PDF-1.5"
+                    },
+                    {
+                        "file":  "LAN.pdf",
+                        "title":  "Ley de Aguas Nacionales",
+                        "url":  "https://www.diputados.gob.mx/LeyesBiblio/pdf/LAN.pdf",
+                        "bytes":  1352482,
+                        "sha256":  "4ef50d6b4b3a6ad0378720c5d49463b4f17d70d9de39f895ed5dae4d2e21736d",
+                        "status":  "ok",
+                        "firstLine":  "%PDF-1.5"
+                    },
+                    {
+                        "file":  "LGA.pdf",
+                        "title":  "Ley General de Aguas",
+                        "url":  "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGA.pdf",
+                        "bytes":  591615,
+                        "sha256":  "2f931111ab2745aa5a3b2ef0a99dc5beaf73d78f7674f2d90b4462319c1fc688",
+                        "status":  "ok",
+                        "firstLine":  "%PDF-1.5"
+                    },
+                    {
+                        "file":  "DOF-2025-12-11-decreto-agua.pdf",
+                        "title":  "Decreto DOF 11/12/2025 (LGA y reformas a la LAN)",
+                        "url":  "https://dof.gob.mx/abrirPDF.php?archivo=11122025-MAT.pdf\u0026anio=2025\u0026repo=repositorio/",
+                        "bytes":  6255640,
+                        "sha256":  "b2043e6c3010d9f698fdd41ba951ccc5486246d592602e022ded8074767e9d37",
+                        "status":  "ok",
+                        "firstLine":  "\u003cscript\u003e self.location=(\u0027abrirPDF.php?archivo=11122025-MAT.pdf\u0026anio=2025\u0026repo=repositorio/\u0027); \u003c/script\u003e\u003chtml\u003e"
+                    }
+                ]
+}
