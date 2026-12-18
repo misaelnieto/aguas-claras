@@ -25,10 +25,10 @@
 
 ## Hook de apertura (5 s)
 
-- **Pantalla (0:00–0:05):** terminal limpia con el prompt del proyecto. Escribes `ls corpus/` y aparecen `LGAg.pdf`, `LAN.pdf`, `CPEUM.pdf`, `DOF-2025-12-11-decreto-agua.pdf` + `manifest.json`.
-- **Se dice:** "Cuatro leyes de agua mexicanas. Setecientos treinta y tres mil tokens. Una sola request."
-- **Sub EN:** "Four Mexican water laws. ~733k tokens. One request."
-- **Sub ES:** "Cuatro leyes de agua mexicanas. ~733 mil tokens. Una sola request."
+- **Pantalla (0:00–0:05):** terminal limpia con el prompt del proyecto. Escribes `ls corpus/` y aparecen los 14 PDFs + `manifest.json`.
+- **Se dice:** "Catorce documentos de derecho hídrico mexicano. Un millón ochocientos mil tokens. Una sola request."
+- **Sub EN:** "Fourteen Mexican water-law documents. 1.85M tokens. One request."
+- **Sub ES:** "Catorce documentos de derecho hídrico mexicano. 1.85M tokens. Una sola request."
 
 > El número de tokens del hook es el estimado del corpus (`metadata.corpus_estimate.approx_input_tokens`). Si ya tienes `usage.prompt_tokens` real, di ese número en su lugar.
 
@@ -40,10 +40,10 @@ Cada fila es un plano con timecodes exactos. `[X]` = marcador a llenar con la co
 
 | Tiempo | Qué se ve en pantalla | Se dice (VO, español) | Sub EN | Sub ES |
 |---|---|---|---|---|
-| **0:00–0:05** (hook) | Terminal: `ls corpus/` con los 4 PDFs. | Cuatro leyes de agua mexicanas. ~733 mil tokens. Una sola request. | Four Mexican water laws. ~733k tokens. One request. | Cuatro leyes de agua mexicanas. ~733 mil tokens. Una sola request. |
-| **0:05–0:12** | `cat corpus/manifest.json` (o el JSON abierto) con títulos y URLs; resalta con el cursor los 4 archivos. | La Ley General de Aguas, la Ley de Aguas Nacionales, la Constitución y el decreto del DOF del 11 de diciembre. | The General Water Law, the National Waters Law, the Constitution, and the DOF decree of Dec 11. | La Ley General de Aguas, la Ley de Aguas Nacionales, la Constitución y el decreto del DOF del 11 de diciembre. |
+| **0:00–0:05** (hook) | Terminal: `ls corpus/` con los 14 PDFs. | Catorce documentos de derecho hídrico mexicano. 1.85M tokens. Una sola request. | Fourteen Mexican water-law documents. 1.85M tokens. One request. | Catorce documentos de derecho hídrico mexicano. 1.85M tokens. Una sola request. |
+| **0:05–0:12** | `cat corpus/manifest.json` (o el JSON abierto) con títulos y URLs. | La Ley General de Aguas, la Ley de Aguas Nacionales, la Constitución, el decreto del DOF, el Reglamento, el Tratado de 1944, las NOM y tesis de la SCJN. | The General Water Law, the National Waters Law, the Constitution, the DOF decree, the regulation, the 1944 treaty, the NOMs and SCJN theses. | La Ley General de Aguas, la Ley de Aguas Nacionales, la Constitución, el decreto del DOF, el Reglamento, el Tratado de 1944, las NOM y tesis de la SCJN. |
 | **0:12–0:20** | Escribes `bun run analyze.ts` y Enter. Pausa antes de Enter. | Un solo comando. Una request que responde tres preguntas. Sin índice, sin embeddings, sin RAG. | One command. One request, three questions. No index, no embeddings, no RAG. | Un solo comando. Una request que responde tres preguntas. Sin índice, sin embeddings, sin RAG. |
-| **0:20–0:35** | Log real: `[1/5]` leyendo corpus (páginas y bytes por documento), `[2/5]` construyendo **UNA** request con 4 PDFs nativos. Luego time-lapse etiquetado `×N` mientras espera, y `[3/5]` respuesta recibida. **Pausa 2 s en la línea `Tokens: entrada=… salida=… total=…`**. | Manda el corpus completo en una sola request. Savant tiene cuatro millones de tokens de contexto: no hay que cortar nada. Entrada: `[PROMPT_TOKENS]` tokens. | The whole corpus goes in one request. Savant's 4M-token context means nothing gets cut. Input: `[PROMPT_TOKENS]` tokens. | Manda el corpus completo en una sola request. Savant tiene cuatro millones de tokens de contexto: no hay que cortar nada. Entrada: `[PROMPT_TOKENS]` tokens. |
+| **0:20–0:35** | Log real: `[1/5]` leyendo corpus (páginas y bytes por documento), `[2/5]` construyendo **UNA** request con 14 PDFs nativos. Luego time-lapse etiquetado `×N` mientras espera, y `[3/5]` respuesta recibida. **Pausa 2 s en la línea `Tokens: entrada=… salida=… total=…`**. | Manda el corpus completo en una sola request. Savant tiene cuatro millones de tokens de contexto: no hay que cortar nada. Entrada: `[PROMPT_TOKENS]` tokens. | The whole corpus goes in one request. Savant's 4M-token context means nothing gets cut. Input: `[PROMPT_TOKENS]` tokens. | Manda el corpus completo en una sola request. Savant tiene cuatro millones de tokens de contexto: no hay que cortar nada. Entrada: `[PROMPT_TOKENS]` tokens. |
 | **0:35–0:50** | `[4/5] Verificando [N] citas…`, `Verificadas: [N_FINDINGS]. Descartadas: [N_DISCARDED].` Scroll breve por 2–3 descartes con su motivo. Luego `[5/5] Escrito analysis/findings.json`. | Cada cita se verifica en código contra el texto del PDF. Si no aparece, se descarta: preferimos un hallazgo menos que uno inventado. | Every quote is checked in code against the PDF text. If it isn't there, it's dropped. | Cada cita se verifica en código contra el texto del PDF. Si no aparece, se descarta. |
 | **0:50–1:05** (Q1) | Abres `analysis/findings.json`; buscas `[H1]`; resaltas la cita y el `page`. Zoom 125 %. | Primera pregunta: ¿qué cambió de fondo con la nueva Ley General de Aguas? `[H1_CLAIM]` — `[DOC]`, página `[N]`: «`[CITA]`». | Q1: what actually changed in the new General Water Law? `[H1_CLAIM]` — `[DOC]`, page `[N]`: "`[CITA]`". | Primera pregunta: ¿qué cambió de fondo con la nueva Ley General de Aguas? `[H1_CLAIM]` — `[DOC]`, página `[N]`: «`[CITA]`». |
 | **1:05–1:20** (Q2) | Dos ventanas o split: un hallazgo de `CPEUM.pdf` y otro de `LGAg.pdf`/`LAN.pdf`; resaltas los artículos. | Segunda: tensiones entre las tres normas. La Constitución dice `[H2A_CLAIM]` (página `[N]`); la ley nueva, `[H2B_CLAIM]`. | Q2: where do the Constitution, the LGA and the LAN pull against each other? The Constitution says `[H2A_CLAIM]` (page `[N]`); the new law says `[H2B_CLAIM]`. | Segunda: tensiones entre las tres normas. La Constitución dice `[H2A_CLAIM]` (página `[N]`); la ley nueva, `[H2B_CLAIM]`. |
@@ -59,7 +59,7 @@ Cada fila es un plano con timecodes exactos. `[X]` = marcador a llenar con la co
 ```
 1
 00:00:00,000 --> 00:00:05,000
-Four Mexican water laws. ~733k tokens. One request.
+Fourteen Mexican water-law documents. 1.85M tokens. One request.
 
 2
 00:00:05,000 --> 00:00:12,000
@@ -109,7 +109,7 @@ github.com/misaelnieto/aguas-claras
 ```
 1
 00:00:00,000 --> 00:00:05,000
-Cuatro leyes de agua mexicanas. ~733 mil tokens. Una sola request.
+Catorce documentos de derecho hídrico mexicano. 1.85M tokens. Una sola request.
 
 2
 00:00:05,000 --> 00:00:12,000

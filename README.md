@@ -6,17 +6,17 @@ Aguas Claras sends SubQ Savant the **entire corpus in one request** — the Gene
 
 ## How we use Savant
 
-We use SubQ Savant (`subq-savant-1.4`, 4M-token context) as the whole analysis architecture: there is no chunking, no embeddings, no vector store and no RAG pipeline. The four full documents are sent together in a single Chat Completions request with a legislative-analyst prompt that asks for changes introduced by the new LGA, normative tensions between LGA/LAN/Constitution, and concrete impact for Baja California and the Colorado River basin. Savant returns structured JSON findings (claim, verbatim quote, document, page, category, severity, explanation) and our verifier normalizes the PDF text page by page and drops any quote it cannot find. The report is a static site; `api/ask.ts` optionally answers free-form questions over the same full corpus text.
+We use SubQ Savant (`subq-savant-1.4`, 4M-token context) as the whole analysis architecture: there is no chunking, no embeddings, no vector store and no RAG pipeline. The full corpus is sent together in a single Chat Completions request with a legislative-analyst prompt that asks for changes introduced by the new LGA, normative tensions between LGA/LAN/Constitution, the LAN regulation, international treaties, and concrete impact for Baja California and the Colorado River basin. Savant returns structured JSON findings (claim, verbatim quote, document, page, category, severity, explanation) and our verifier normalizes the PDF text page by page and drops any quote it cannot find. The report is a static site; `api/ask.ts` optionally answers free-form questions over the same full corpus text.
 
-## Results (first live run, Dec 18, 2026)
+## Results (expanded corpus run, Dec 18, 2026)
 
 | Metric | Value |
 | --- | --- |
-| Documents / pages | 4 documents · 894 pages |
-| Input tokens | **836,004** in one request |
-| Output tokens | 15,525 (12,958 reasoning) |
+| Documents / pages | 14 documents · 2,076 pages |
+| Input tokens | **1,853,887** in one request |
+| Output tokens | 11,932 (9,179 reasoning) |
 | Verified findings | **15** (0 discarded, 2 page numbers corrected) |
-| Duration | ~3 min 44 s |
+| Duration | ~3 min 28 s |
 
 The model read the full corpus at once. The native PDF upload exceeded the request size limit (HTTP 413), so the engine sent the extracted text with `[doc: X | page: N]` markers instead; the same single request contains every page.
 

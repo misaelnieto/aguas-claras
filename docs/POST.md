@@ -14,7 +14,7 @@ Regla de honestidad: los números salen **solo** de `analysis/findings.json` (`m
 | `[H1]` | Hallazgo de Q1: claim corto + `doc` + `page` |
 | `[H2]` | Hallazgo de Q2: tensión entre normas + páginas |
 | `[H3]` | Hallazgo de Q3: ancla Baja California / río Colorado |
-| `~733k` | `metadata.corpus_estimate.approx_input_tokens` (estimado, no facturado) |
+| `1.85M` | `metadata.usage.prompt_tokens` real: 1,853,887 |
 
 > Si `[N_FINDINGS]` es menor a 5, dilo tal cual (el motor mismo lo advierte). Si un grupo de preguntas quedó en 0 hallazgos verificados, omite esa línea del tweet en vez de rellenarla.
 
@@ -24,7 +24,7 @@ Regla de honestidad: los números salen **solo** de `analysis/findings.json` (`m
 
 ### 1) Español
 
-> ~733k tokens de leyes de agua mexicanas en UNA request a Savant. Sin RAG, sin chunking. [N_FINDINGS] hallazgos, cada uno con cita textual verificada contra el PDF. [H1]
+> 1.85M tokens de leyes de agua mexicanas en UNA request a Savant. Sin RAG, sin chunking. 15 hallazgos, cada uno con cita textual verificada contra el PDF. [H1]
 >
 > @subquadratic #BuiltWithSavant #contest
 > https://github.com/misaelnieto/aguas-claras
@@ -33,7 +33,7 @@ Regla de honestidad: los números salen **solo** de `analysis/findings.json` (`m
 
 ### 2) English
 
-> ~733k tokens of Mexican water law in ONE request to Savant. No RAG, no chunking. [N_FINDINGS] findings, each with a verbatim quote verified in code against the source PDF. [H1]
+> 1.85M tokens of Mexican water law in ONE request to Savant. No RAG, no chunking. 15 findings, each with a verbatim quote verified in code against the source PDF. [H1]
 >
 > @subquadratic #BuiltWithSavant #contest
 > https://github.com/misaelnieto/aguas-claras
@@ -44,7 +44,7 @@ Regla de honestidad: los números salen **solo** de `analysis/findings.json` (`m
 
 > 4 leyes de agua, 1 request, 0 RAG.
 > 4 water laws, 1 request, 0 RAG.
-> ~733k tokens → [N_FINDINGS] hallazgos con cita verificada / [N_FINDINGS] findings with verified quotes.
+> 1.85M tokens → 15 hallazgos con cita verificada / 15 findings with verified quotes.
 > [H1]
 >
 > @subquadratic #BuiltWithSavant #contest
@@ -52,7 +52,7 @@ Regla de honestidad: los números salen **solo** de `analysis/findings.json` (`m
 
 ≈ 250 caracteres. Si `[H1]` es largo, córtalo: el tweet bilingüe ya cuenta la historia con el número.
 
-**Alt text / reply sugerido (opcional):** "Una request con los 4 PDFs completos (LGA, LAN, Constitución y decreto DOF). [N_DISCARDED] citas descartadas por no encontrarse en el texto." — solo con números reales.
+**Alt text / reply sugerido (opcional):** "Una request con los 14 documentos completos (LGA, LAN, Constitución, decreto DOF, Reglamento, Tratado de 1944, NOMs, ley de BC y tesis de la SCJN). 0 citas descartadas."
 
 ---
 
