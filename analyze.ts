@@ -195,8 +195,8 @@ ${docList}
 
 TAREAS (en orden de prioridad)
 (a) Cambios efectivos de la nueva Ley General de Aguas frente al regimen anterior: identifica que cambia en materia de concesiones, titulos, caudal ecologico, vedas, trasvases, inspeccion y sanciones, y transicion.
-(b) Contradicciones o tensiones normativas entre la nueva Ley General de Aguas, la Ley de Aguas Nacionales y la Constitucion Politica (por ejemplo arts. 27, 73 y 115).
-(c) Impacto concreto para Baja California y la cuenca del rio Colorado: trasvases, concesiones, vedas, disponibilidad, sanciones o cambios de competencia que afecten esa region.
+(b) Contradicciones o tensiones normativas entre la nueva Ley General de Aguas, la Ley de Aguas Nacionales, la Constitucion Politica (por ejemplo arts. 27, 73 y 115), su Reglamento y los tratados internacionales aplicables que esten en el corpus (por ejemplo el Tratado de Aguas de 1944 Mexico-EU).
+(c) Impacto concreto para Baja California y la cuenca del rio Colorado: trasvases, concesiones, vedas, disponibilidad, sanciones, competencias, obligaciones del tratado y actas que afecten esa region.
 
 REGLAS DE EVIDENCIA (obligatorias)
 1. Cada hallazgo se apoya en UNA cita textual literal de UNA sola pagina de UN solo documento.

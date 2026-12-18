@@ -1,9 +1,9 @@
 {
-    "fetched_at":  "2026-12-18T13:14:50.9583324-08:00",
+    "fetched_at":  "2026-12-18T14:49:04.4657101-08:00",
     "sources":  [
                     {
                         "file":  "CPEUM.pdf",
-                        "title":  "Constitución Política de los Estados Unidos Mexicanos",
+                        "title":  "ConstituciÃ³n PolÃ­tica de los Estados Unidos Mexicanos",
                         "url":  "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
                         "bytes":  3146661,
                         "sha256":  "cefb525ae8dfc97a7da40597d2ee918fe254d4bfce88301ff3c9959ced9e6e65",
@@ -35,6 +35,106 @@
                         "bytes":  310018,
                         "sha256":  "025de5f30e5b2b422e8654f9470ddefda03486c72a732489146cfe09065d5409",
                         "status":  "ok"
+                    },
+                    {
+                        "file":  "A-Reglamento_LAN.pdf",
+                        "title":  "Reglamento de la Ley de Aguas Nacionales",
+                        "url":  "https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LAN_250814.pdf",
+                        "bytes":  722291,
+                        "sha256":  "d89b6ae3d665f7e2719a8779000df6e294d5df33946baf9e94e8558262e9d399",
+                        "status":  "ok",
+                        "source_type":  "ley",
+                        "date_accessed":  "2026-12-18T14:44:48-08:00"
+                    },
+                    {
+                        "file":  "A-Tratado_Aguas_1944.pdf",
+                        "title":  "Tratado entre el Gobierno de los Estados Unidos Mexicanos y el Gobierno de los Estados Unidos de AmÃ©rica de la DistribuciÃ³n de las Aguas Internacionales de los RÃ­os Colorado, Tijuana y Bravo (Tratado de Aguas de 1944)",
+                        "url":  "http://cila.gob.mx/tyc/1944.pdf",
+                        "bytes":  92657,
+                        "sha256":  "2dfa591e7708bc6a7687d1fcc93dd366e04e2a9c4bcfdc15ccc3522306b8edcf",
+                        "status":  "ok",
+                        "source_type":  "tratado",
+                        "date_accessed":  "2026-12-18T14:44:48-08:00"
+                    },
+                    {
+                        "file":  "A-Acta_323_CILA.pdf",
+                        "title":  "Acta 323 - AmpliaciÃ³n de las medidas de cooperaciÃ³n y adopciÃ³n de un plan binacional de contingencia ante la escasez de agua en la cuenca del RÃ­o Colorado",
+                        "url":  "http://cila.gob.mx/actas/323.pdf",
+                        "bytes":  9321092,
+                        "sha256":  "74b7e5de133fdac896a7a3514df94eda116c3bcea3a8b290495a2a9f29bc8657",
+                        "status":  "ok",
+                        "source_type":  "tratado",
+                        "date_accessed":  "2026-12-18T14:44:48-08:00"
+                    },
+                    {
+                        "file":  "A-NOM-011-CONAGUA-2015.pdf",
+                        "title":  "NOM-011-CONAGUA-2015, ConservaciÃ³n del recurso agua - Que establece las especificaciones y el mÃ©todo para determinar la disponibilidad media anual de las aguas nacionales",
+                        "url":  "https://www.gob.mx/cms/uploads/attachment/file/110530/NOM_011_CONAGUA_2015.pdf",
+                        "bytes":  284790,
+                        "sha256":  "c0bbf3c5b66017ef11937c6b30ddecfdb773bfab12eb185c3b68f67b2b5ebaaa",
+                        "status":  "ok",
+                        "source_type":  "norma",
+                        "date_accessed":  "2026-12-18T14:44:48-08:00"
+                    },
+                    {
+                        "file":  "A-NOM-001-SEMARNAT-2021.pdf",
+                        "title":  "NOM-001-SEMARNAT-2021, Que establece los lÃ­mites permisibles de contaminantes en las descargas de aguas residuales en cuerpos receptores propiedad de la naciÃ³n",
+                        "url":  "https://platiica.economia.gob.mx/wp-content/uploads/sites/2/PDF_Normas_Publicas/001semarnat2021.pdf",
+                        "bytes":  518369,
+                        "sha256":  "cd84709ee92dd827bfd52f59333e09377cb59132af1a1be0b91bd41c68198dbe",
+                        "status":  "ok",
+                        "source_type":  "norma",
+                        "date_accessed":  "2026-12-18T14:44:48-08:00"
+                    },
+                    {
+                        "file":  "B-Ley_Agua_BC.pdf",
+                        "title":  "Ley del Agua para el Estado de Baja California (abrogada)",
+                        "url":  "https://www.congresobc.gob.mx/Documentos/ProcesoParlamentario/Leyes/TOMO_VII/20170119_LEYAGUA.PDF",
+                        "bytes":  602709,
+                        "sha256":  "8a24cfe648160dcfe919cb317f04f44b1ac8a95cd93d5d557cfb3cf1a331f08c",
+                        "status":  "ok",
+                        "source_type":  "estatal",
+                        "date_accessed":  "2026-12-18T14:47:34-08:00"
+                    },
+                    {
+                        "file":  "B-Constitucion_BC.pdf",
+                        "title":  "ConstituciÃ³n PolÃ­tica del Estado Libre y Soberano de Baja California",
+                        "url":  "https://www.congresobc.gob.mx/Documentos/ProcesoParlamentario/Leyes/TOMO_I/20200214_CONSTBC.PDF",
+                        "bytes":  1908767,
+                        "sha256":  "b63989938538600581be49c2a122db55128f9e35e99ffd545b2f51d704b4f42b",
+                        "status":  "ok",
+                        "source_type":  "estatal",
+                        "date_accessed":  "2026-12-18T14:47:34-08:00"
+                    },
+                    {
+                        "file":  "B-Ley_Federal_Derechos.pdf",
+                        "title":  "Ley Federal de Derechos",
+                        "url":  "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFD.pdf",
+                        "bytes":  5184473,
+                        "sha256":  "62ca5a1ad36c23db33d855a1c99cc012fb33c726c37531100441e7681373a2ea",
+                        "status":  "ok",
+                        "source_type":  "ley",
+                        "date_accessed":  "2026-12-18T14:47:34-08:00"
+                    },
+                    {
+                        "file":  "B-Tesis_publicacion_semanal_2025-08-01.pdf",
+                        "title":  "Tesis publicadas en el SJF (semana 01/08/2025) - incluye tesis sobre corte de suministro de agua potable de uso domÃ©stico",
+                        "url":  "https://scjn.gob.mx/sites/default/files/comunicacion_digital/2025-08/Tesis_publicacion_semanal_01_08_2025.pdf",
+                        "bytes":  919718,
+                        "sha256":  "009df612cf265abeb23d281949492b080cef617dd68bb310824f8257fc914363",
+                        "status":  "ok",
+                        "source_type":  "jurisprudencia",
+                        "date_accessed":  "2026-12-18T14:47:34-08:00"
+                    },
+                    {
+                        "file":  "B-Precedentes_Tesis_Pleno_2026-03.pdf",
+                        "title":  "Precedentes y tesis relevantes del Pleno de la SCJN (marzo 2026) - incluye tesis en materia de agua potable y minerÃ­a y agua",
+                        "url":  "https://scjn.gob.mx/sites/default/files/comunicacion_digital/2026-04/PRECEDENTES_Y_TESIS_RELEVANTES_MARZO_2026.pdf",
+                        "bytes":  483502,
+                        "sha256":  "7806cd202cd05cc332ace025363573b56256f73375a51683ee96037b7f604e21",
+                        "status":  "ok",
+                        "source_type":  "jurisprudencia",
+                        "date_accessed":  "2026-12-18T14:47:34-08:00"
                     }
                 ]
 }
