@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Aguas Claras · Findings report</title>
+    <meta
+      name="description"
+      content="Long-context findings over the Mexican water-law corpus, produced in one request to SubQ Savant."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Aguas Claras</span>
+        </div>
+
+        <h1>Mexican water law, read end to end in one pass.</h1>
+        <p class="tagline">One request · No chunking · No RAG</p>
+        <p class="hero-copy">
+          The full corpus of statutes, the Constitution and the latest DOF decree goes to
+          SubQ Savant in a single request. Every finding below is tied to a document and a
+          page.
+        </p>
+
+        <dl class="run-stats" id="run-stats">
+          <div class="stat">
+            <dt>Input tokens</dt>
+            <dd id="stat-tokens">—</dd>
+          </div>
+          <div class="stat">
+            <dt>Model</dt>
+            <dd id="stat-model">—</dd>
+          </div>
+          <div class="stat">
+            <dt>Run date</dt>
+            <dd id="stat-date">—</dd>
+          </div>
+          <div class="stat">
+            <dt>Documents</dt>
+            <dd id="stat-documents">—</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <main class="page">
+      <div id="fixture-banner" class="banner" hidden>
+        <strong>Fixture data</strong>
+        <span>
+          <code>analysis/findings.json</code> was not found, so this page shows
+          illustrative example findings. Run the analysis engine and
+          <code>bun scripts/build-report.ts</code> to publish real results.
+        </span>
+      </div>
+
+      <section class="toolbar" aria-label="Filter findings">
+        <div class="search-field">
+          <label for="search">Search</label>
+          <input
+            id="search"
+            type="search"
+            placeholder="Search claim, quote, explanation…"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="select-field">
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="">All categories</option>
+          </select>
+        </div>
+
+        <div class="select-field">
+          <label for="severity">Severity</label>
+          <select id="severity">
+            <option value="">All severities</option>
+          </select>
+        </div>
+
+        <div class="toolbar-end">
+          <button id="clear-filters" class="button button-ghost" type="button" hidden>
+            Clear filters
+          </button>
+          <p class="result-count" id="result-count" aria-live="polite">—</p>
+        </div>
+      </section>
+
+      <section id="findings" class="findings" aria-label="Findings" aria-live="polite"></section>
+
+      <section id="empty" class="empty" hidden>
+        <div class="empty-mark" aria-hidden="true">≈</div>
+        <h2 id="empty-title">No findings yet</h2>
+        <p id="empty-copy">
+          Run the analysis engine to generate <code>analysis/findings.json</code>, then
+          rebuild this report.
+        </p>
+        <button id="empty-clear" class="button button-ghost" type="button" hidden>
+          Clear filters
+        </button>
+      </section>
+
+      <section class="ask" aria-labelledby="ask-title">
+        <div class="ask-head">
+          <h2 id="ask-title">Ask the corpus</h2>
+          <p>
+            A question goes to the same full corpus on the server. Answers come back in
+            Spanish with document and page citations.
+          </p>
+        </div>
+
+        <form id="ask-form" class="ask-form" autocomplete="off">
+          <label class="sr-only" for="ask-input">Your question</label>
+          <input
+            id="ask-input"
+            name="question"
+            type="text"
+            maxlength="2000"
+            placeholder="¿Qué dice la ley sobre concesiones en acuíferos sobreexplotados?"
+          />
+          <button id="ask-submit" class="button button-primary" type="submit">
+            Ask
+          </button>
+        </form>
+
+        <div id="ask-answer" class="answer" hidden aria-live="polite"></div>
+        <p class="ask-hint">
+          Requires the <code>/api/ask</code> backend (Vercel or <code>vercel dev</code>).
+          The API key never reaches the browser.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Aguas Claras · long-context legal observatory · built for the SubQ
+        Contextmaxxing Competition.
+      </p>
+      <p class="footer-muted">
+        Findings are model output with verified quotes; they are not legal advice.
+      </p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

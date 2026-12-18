@@ -1,0 +1,97 @@
+{
+  "_fixture": true,
+  "metadata": {
+    "source": "fixture",
+    "model": "subq-savant-1.4",
+    "run_date": "2026-12-18T12:40:00-08:00",
+    "request_mode": "single request",
+    "corpus_estimate": {
+      "approx_input_tokens": 487320,
+      "documents": 4
+    },
+    "usage": {
+      "prompt_tokens": 487320,
+      "completion_tokens": 2140
+    },
+    "notes": "Illustrative example data for layout only. Not legal analysis."
+  },
+  "findings": [
+    {
+      "id": "fx-01",
+      "claim": "El aprovechamiento de aguas nacionales requiere concesión o asignación, salvo las excepciones expresas de la ley.",
+      "quote": "El aprovechamiento de las aguas nacionales, incluidas las que se extraen del subsuelo, requiere de concesión o asignación del Ejecutivo Federal, salvo las excepciones previstas en esta Ley.",
+      "document": "LAN.pdf",
+      "page": 12,
+      "category": "Concesiones y permisos",
+      "severity": "high",
+      "explanation": "La regla general es el título habilitante. El hallazgo importa porque agrupa en una sola frase el régimen de aguas superficiales y subterráneas, y deja las excepciones remitidas a otras disposiciones.",
+      "verified": true
+    },
+    {
+      "id": "fx-02",
+      "claim": "La Constitución reconoce el derecho humano al agua y delega en la ley general la delimitación de sus modalidades.",
+      "quote": "Toda persona tiene derecho al acceso, disposición y saneamiento de agua para consumo personal y doméstico en forma suficiente, salubre, aceptable y asequible.",
+      "document": "CPEUM.pdf",
+      "page": 24,
+      "category": "Derechos humanos y agua",
+      "severity": "critical",
+      "explanation": "Es el ancla constitucional del corpus: cualquier restricción reglamentaria debe leerse a la luz de este estándar de suficiencia, salubridad, aceptabilidad y asequibilidad.",
+      "verified": true
+    },
+    {
+      "id": "fx-03",
+      "claim": "La ley general crea un régimen de sanciones que puede acumularse con responsabilidades de otra naturaleza.",
+      "quote": "Las sanciones que establece esta Ley se aplicarán sin perjuicio de la responsabilidad civil, penal o administrativa que resulte de la comisión de los hechos.",
+      "document": "LGAg.pdf",
+      "page": 58,
+      "category": "Sanciones y vigilancia",
+      "severity": "high",
+      "explanation": "La acumulación de regímenes es relevante para operadores: una misma conducta puede activar multa administrativa, reparación civil y sanción penal. Conviene mapear las tres rutas.",
+      "verified": true
+    },
+    {
+      "id": "fx-04",
+      "claim": "El decreto del DOF reasigna facultades de coordinación entre la autoridad nacional del agua y las entidades federativas.",
+      "quote": "Se reforman diversas disposiciones para fortalecer la coordinación entre la Federación, las entidades federativas y los municipios en materia de gestión integral del agua.",
+      "document": "DOF-2025-12-11-decreto-agua.pdf",
+      "page": 3,
+      "category": "Coordinación institucional",
+      "severity": "high",
+      "explanation": "La reforma toca quién decide y quién vigila. El efecto práctico depende de los convenios que se celebren después, por lo que el decreto abre una ventana de implementación.",
+      "verified": true
+    },
+    {
+      "id": "fx-05",
+      "claim": "La participación de los usuarios en los consejos de cuenca es consultiva, no vinculante.",
+      "quote": "Los consejos de cuenca son órganos colegiados de coordinación y concertación, de carácter consultivo, que apoyan en la planeación y gestión del agua.",
+      "document": "LAN.pdf",
+      "page": 41,
+      "category": "Participación social",
+      "severity": "medium",
+      "explanation": "La distinción entre consultivo y vinculante cambia el peso real de la ciudadanía organizada. El hallazgo sugiere revisar si otras normas sectoriales le dan efecto a esas opiniones.",
+      "verified": true
+    },
+    {
+      "id": "fx-06",
+      "claim": "La publicación de información sobre concesiones se remite a medios electrónicos sin precisar plazo ni formato.",
+      "quote": "La autoridad del agua publicará en su portal electrónico la información relativa a los títulos de concesión, asignación y permisos, en los términos que establezca el Reglamento.",
+      "document": "LGAg.pdf",
+      "page": 72,
+      "category": "Transparencia",
+      "severity": "medium",
+      "explanation": "Sin plazo ni formato mínimo, la obligación de transparencia queda a la espera del Reglamento. Es un punto de presión para solicitudes de acceso a la información.",
+      "verified": true
+    },
+    {
+      "id": "fx-07",
+      "claim": "Los acuíferos sobreexplotados pueden quedar sujetos a vedas o suspensión de nuevas concesiones.",
+      "quote": "Cuando exista sobreexplotación de acuíferos, la autoridad podrá establecer zonas reglamentadas, vedas o suspensiones de nuevas concesiones para asegurar la disponibilidad del recurso.",
+      "document": "LAN.pdf",
+      "page": 27,
+      "category": "Concesiones y permisos",
+      "severity": "low",
+      "explanation": "Es una facultad discrecional ('podrá'), no una obligación automática. La lectura combinada con el derecho humano al agua justifica preguntar por los criterios de activación.",
+      "verified": true
+    }
+  ]
+}
