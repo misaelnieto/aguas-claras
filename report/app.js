@@ -56,6 +56,8 @@
       clearFilters: "Clear filters",
       toolbarHint:
         'Filters the findings below. To question the whole corpus, use <a href="#ask">Ask the corpus</a>.',
+      aboutFindingsBody:
+        "<strong>Where this comes from:</strong> one SubQ Savant request over the full 14-document corpus (1,853,887 input tokens). Each finding is structured JSON with a claim, a verbatim quote, its document and page, a category (<em>concessions, bans, transfers, sanctions, transition, other</em>) and a severity (<em>high, medium, low</em>). A verifier in code checked every quote against the extracted PDF text and discarded anything it could not find; only verified findings are shown, filterable and searchable below.",
       askTitle: "Ask the corpus",
       askCopy:
         "One question, all 14 documents. Answers follow the interface language, with document and page citations; legal quotes stay in Spanish. Model output, not legal advice.",
@@ -131,6 +133,8 @@
       clearFilters: "Limpiar filtros",
       toolbarHint:
         'Filtra los hallazgos de abajo. Para preguntar al corpus completo, usa <a href="#ask">Preguntar al corpus</a>.',
+      aboutFindingsBody:
+        "<strong>De dónde viene:</strong> una sola request a SubQ Savant sobre el corpus completo de 14 documentos (1,853,887 tokens de entrada). Cada hallazgo es JSON estructurado con una afirmación, una cita textual, su documento y página, una categoría (<em>concesiones, vedas, trasvases, sanciones, transición, otros</em>) y una severidad (<em>alta, media, baja</em>). Un verificador en código comprobó cada cita contra el texto extraído de los PDFs y descartó las que no encontró; solo se muestran los hallazgos verificados, filtrables y buscables abajo.",
       askTitle: "Preguntar al corpus",
       askCopy:
         "Una pregunta, los 14 documentos. Las respuestas siguen el idioma de la interfaz, con citas de documento y página; las citas legales se mantienen en español. Resultado del modelo, no asesoría legal.",
