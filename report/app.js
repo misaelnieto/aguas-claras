@@ -9,22 +9,210 @@
   var FINDINGS = Array.isArray(DATA.findings) ? DATA.findings : [];
 
   var SEVERITY_ORDER = ["critical", "high", "medium", "low"];
-  var SEVERITY_LABEL = {
-    critical: "Critical",
-    high: "High",
-    medium: "Medium",
-    low: "Low"
+  var SEVERITY_KEY = {
+    critical: "severityCritical",
+    high: "severityHigh",
+    medium: "severityMedium",
+    low: "severityLow"
   };
 
   var ASK_ENDPOINT = "/api/ask";
-  var BACKEND_HINT =
-    "Question answering isn't available in this preview. The /api/ask backend runs " +
-    "only on Vercel (or with `vercel dev`). The findings report still works offline.";
+  var LANG_KEY = "aguas-claras-lang";
+  var DEFAULT_LANG = "en";
 
+  /* Every user-facing string lives here. Findings, quotes and document titles
+     are corpus content and are intentionally not translated. */
+  var I18N = {
+    en: {
+      pageTitle: "Aguas Claras · Findings report",
+      langLabel: "Language",
+      tabAsk: "Ask the corpus",
+      tabBrowse: "Browse highlights",
+      translationDisclaimer:
+        "Machine translations may be inaccurate and are not legal advice; the Spanish original of the cited legal text is authoritative.",
+      heroTitle: "Mexican water law, read end to end in one pass.",
+      tagline: "One request · 14 documents · 1.85M tokens · quotes verified in code",
+      heroCopy:
+        "Aguas Claras is a findings report over Mexico's water-law corpus. Each card gives a claim, the verbatim quote, the law and page it comes from, and a short explanation. Filter the list below, or ask the full corpus a question.",
+      heroDisclaimer:
+        "<strong>Not legal advice.</strong> This is a research tool: findings are model output whose quotes were checked in code against the source documents.",
+      heroDetailsSummary: "How the corpus was sent",
+      heroDetailsBody:
+        "The full corpus of statutes, the Constitution and the latest DOF decree goes to SubQ Savant in a single request. Native PDF upload exceeds the API request size limit, so the engine sends the full extracted text with page markers: every page included.",
+      statTokens: "Input tokens",
+      statModel: "Model",
+      statDate: "Run date",
+      statDocuments: "Corpus documents",
+      fixtureLabel: "Fixture data",
+      fixtureBody:
+        "<code>analysis/findings.json</code> was not found, so this page shows illustrative example findings. Run the analysis engine and <code>bun scripts/build-report.ts</code> to publish real results.",
+      toolbarAria: "Filter findings",
+      filterLabel: "Filter findings",
+      filterPlaceholder: "Filter by claim, quote, law, or page…",
+      categoryLabel: "Category",
+      allCategories: "All categories",
+      severityLabel: "Severity",
+      allSeverities: "All severities",
+      clearFilters: "Clear filters",
+      toolbarHint:
+        'Filters the findings below. To question the whole corpus, use <a href="#ask">Ask the corpus</a>.',
+      askTitle: "Ask the corpus",
+      askCopy:
+        "One question, all 14 documents. Answers follow the interface language, with document and page citations; legal quotes stay in Spanish. Model output, not legal advice.",
+      askInputLabel: "Your question",
+      askPlaceholder: "e.g. What does the law say about concessions in overexploited aquifers?",
+      askButton: "Ask",
+      askingButton: "Asking…",
+      askHint:
+        "Requires the <code>/api/ask</code> backend (Vercel or <code>vercel dev</code>). The API key never reaches the browser. Not legal advice: verify every citation against the official text.",
+      findingsAria: "Findings",
+      findingsNote: "Findings are shown in the original Spanish; quotes are verbatim.",
+      emptyTitle: "No findings yet",
+      emptyCopy:
+        "Run the analysis engine to generate <code>analysis/findings.json</code>, then rebuild this report.",
+      emptyClear: "Clear filters",
+      noMatchTitle: "No findings match these filters",
+      noMatchCopy: "Try a broader search or clear the category and severity filters.",
+      zeroFindings: "0 findings",
+      resultCount: "{visible} of {total} finding{s}",
+      backendHint:
+        "Question answering isn't available in this preview. The /api/ask backend runs only on Vercel (or with `vercel dev`). The findings report still works offline.",
+      answerQLabel: "Q:",
+      loading: "Reading the full corpus… usually 30–60 seconds.",
+      elapsed: "{n}s elapsed",
+      errorTimeout: "The answer took too long. Try again, or ask a narrower question.",
+      errorRate: "Too many questions right now. Wait a minute and try again.",
+      errorService: "The question service is temporarily unavailable. Try again in a moment.",
+      errorEmpty: "No answer came back. Try rephrasing the question.",
+      errorGeneric: "Something went wrong. Try again.",
+      askFinding: "Ask about this finding",
+      askFindingPrefix: "About this finding: ",
+      openSource: "Open source document",
+      pageShort: "p.",
+      severityCritical: "Critical",
+      severityHigh: "High",
+      severityMedium: "Medium",
+      severityLow: "Low",
+      footerLine:
+        "Aguas Claras · long-context legal observatory · built for the SubQ Contextmaxxing Competition.",
+      footerDisclaimer:
+        "Aguas Claras is not a law firm and does not provide legal advice. Findings and answers are model output whose quotes were mechanically verified against the source documents; they can still be wrong or incomplete. Always check the cited page in the official text and consult a qualified lawyer before acting."
+    },
+    es: {
+      pageTitle: "Aguas Claras · Reporte de hallazgos",
+      langLabel: "Idioma",
+      tabAsk: "Preguntar al corpus",
+      tabBrowse: "Explorar hallazgos",
+      translationDisclaimer:
+        "Las traducciones automáticas pueden ser inexactas y no son asesoría legal; el texto original en español de la ley citada es el que manda.",
+      heroTitle: "Derecho hídrico mexicano, leído de principio a fin en una sola pasada.",
+      tagline: "Una solicitud · 14 documentos · 1.85M tokens · citas verificadas en código",
+      heroCopy:
+        "Aguas Claras es un reporte de hallazgos sobre el corpus de derecho hídrico de México. Cada tarjeta presenta una afirmación, la cita textual, la ley y la página de donde proviene, y una breve explicación. Filtra la lista de abajo o haz una pregunta al corpus completo.",
+      heroDisclaimer:
+        "<strong>No es asesoría legal.</strong> Es una herramienta de investigación: los hallazgos son resultado del modelo y sus citas fueron verificadas en código contra los documentos fuente.",
+      heroDetailsSummary: "Cómo se envió el corpus",
+      heroDetailsBody:
+        "El corpus completo de leyes, la Constitución y el decreto más reciente del DOF se envían a SubQ Savant en una sola solicitud. La carga nativa de PDF supera el límite de tamaño de la API, así que el motor envía el texto extraído completo con marcadores de página: todas las páginas incluidas.",
+      statTokens: "Tokens de entrada",
+      statModel: "Modelo",
+      statDate: "Fecha de ejecución",
+      statDocuments: "Documentos del corpus",
+      fixtureLabel: "Datos de ejemplo",
+      fixtureBody:
+        "No se encontró <code>analysis/findings.json</code>, así que esta página muestra hallazgos ilustrativos. Ejecuta el motor de análisis y <code>bun scripts/build-report.ts</code> para publicar resultados reales.",
+      toolbarAria: "Filtrar hallazgos",
+      filterLabel: "Filtrar hallazgos",
+      filterPlaceholder: "Filtrar por afirmación, cita, ley o página…",
+      categoryLabel: "Categoría",
+      allCategories: "Todas las categorías",
+      severityLabel: "Severidad",
+      allSeverities: "Todas las severidades",
+      clearFilters: "Limpiar filtros",
+      toolbarHint:
+        'Filtra los hallazgos de abajo. Para preguntar al corpus completo, usa <a href="#ask">Preguntar al corpus</a>.',
+      askTitle: "Preguntar al corpus",
+      askCopy:
+        "Una pregunta, los 14 documentos. Las respuestas siguen el idioma de la interfaz, con citas de documento y página; las citas legales se mantienen en español. Resultado del modelo, no asesoría legal.",
+      askInputLabel: "Tu pregunta",
+      askPlaceholder: "p. ej. ¿Qué dice la ley sobre concesiones en acuíferos sobreexplotados?",
+      askButton: "Preguntar",
+      askingButton: "Preguntando…",
+      askHint:
+        "Requiere el backend <code>/api/ask</code> (Vercel o <code>vercel dev</code>). La clave de la API nunca llega al navegador. No es asesoría legal: verifica cada cita contra el texto oficial.",
+      findingsAria: "Hallazgos",
+      findingsNote: "Los hallazgos se muestran en el español original; las citas son textuales.",
+      emptyTitle: "Aún no hay hallazgos",
+      emptyCopy:
+        "Ejecuta el motor de análisis para generar <code>analysis/findings.json</code> y luego reconstruye este reporte.",
+      emptyClear: "Limpiar filtros",
+      noMatchTitle: "Ningún hallazgo coincide con estos filtros",
+      noMatchCopy: "Prueba una búsqueda más amplia o limpia los filtros de categoría y severidad.",
+      zeroFindings: "0 hallazgos",
+      resultCount: "{visible} de {total} hallazgo{s}",
+      backendHint:
+        "Las preguntas no están disponibles en esta vista previa. El backend /api/ask solo se ejecuta en Vercel (o con `vercel dev`). El reporte de hallazgos sigue funcionando sin conexión.",
+      answerQLabel: "P:",
+      loading: "Leyendo el corpus completo… normalmente 30–60 segundos.",
+      elapsed: "{n}s transcurridos",
+      errorTimeout: "La respuesta tardó demasiado. Inténtalo de nuevo o haz una pregunta más específica.",
+      errorRate: "Hay demasiadas preguntas en este momento. Espera un minuto e inténtalo de nuevo.",
+      errorService: "El servicio de preguntas no está disponible temporalmente. Inténtalo de nuevo en un momento.",
+      errorEmpty: "No llegó ninguna respuesta. Intenta reformular la pregunta.",
+      errorGeneric: "Algo salió mal. Inténtalo de nuevo.",
+      askFinding: "Preguntar sobre este hallazgo",
+      askFindingPrefix: "Sobre este hallazgo: ",
+      openSource: "Abrir documento fuente",
+      pageShort: "pág.",
+      severityCritical: "Crítico",
+      severityHigh: "Alto",
+      severityMedium: "Medio",
+      severityLow: "Bajo",
+      footerLine:
+        "Aguas Claras · observatorio legal de contexto largo · creado para la competencia SubQ Contextmaxxing.",
+      footerDisclaimer:
+        "Aguas Claras no es un despacho de abogados y no proporciona asesoría legal. Los hallazgos y respuestas son resultado del modelo y sus citas fueron verificadas mecánicamente contra los documentos fuente; aun así pueden ser erróneos o incompletos. Revisa siempre la página citada en el texto oficial y consulta a un abogado calificado antes de actuar."
+    }
+  };
+
+  var lang = DEFAULT_LANG;
   var state = { query: "", category: "", severity: "" };
   var els = {};
 
   /* ---------- helpers ---------- */
+
+  function t(key) {
+    var table = I18N[lang] || I18N[DEFAULT_LANG];
+    if (table[key] != null) return table[key];
+    return I18N[DEFAULT_LANG][key] != null ? I18N[DEFAULT_LANG][key] : key;
+  }
+
+  function locale() {
+    return lang === "es" ? "es-MX" : "en-US";
+  }
+
+  function each(selector, fn) {
+    Array.prototype.forEach.call(document.querySelectorAll(selector), fn);
+  }
+
+  function storedLang() {
+    try {
+      var value = window.localStorage.getItem(LANG_KEY);
+      return value === "en" || value === "es" ? value : DEFAULT_LANG;
+    } catch (error) {
+      return DEFAULT_LANG;
+    }
+  }
+
+  function setLang(next) {
+    lang = next === "es" ? "es" : "en";
+    try {
+      window.localStorage.setItem(LANG_KEY, lang);
+    } catch (error) {
+      /* Private mode or blocked storage: the UI still switches for this visit. */
+    }
+    applyLanguage();
+  }
 
   function byId(id) {
     return document.getElementById(id);
@@ -109,14 +297,14 @@
 
   function formatNumber(value) {
     if (typeof value !== "number" || !isFinite(value)) return "—";
-    return new Intl.NumberFormat("en-US").format(Math.round(value));
+    return new Intl.NumberFormat(locale()).format(Math.round(value));
   }
 
   function formatDate(value) {
     if (!value) return "—";
     var date = new Date(value);
     if (isNaN(date.getTime())) return String(value);
-    return date.toLocaleDateString("en-US", {
+    return date.toLocaleDateString(locale(), {
       year: "numeric",
       month: "short",
       day: "numeric"
@@ -126,6 +314,10 @@
   function severityRank(value) {
     var index = SEVERITY_ORDER.indexOf(value);
     return index === -1 ? SEVERITY_ORDER.length : index;
+  }
+
+  function severityLabel(value) {
+    return t(SEVERITY_KEY[value] || "severityMedium");
   }
 
   /* ---------- header ---------- */
@@ -151,6 +343,58 @@
     }
   }
 
+  /* ---------- language ---------- */
+
+  function refreshSelectLabels() {
+    if (els.category && els.category.options.length) {
+      els.category.options[0].textContent =
+        t("allCategories") + " (" + (els.category.options.length - 1) + ")";
+    }
+    if (els.severity && els.severity.options.length) {
+      Array.prototype.forEach.call(els.severity.options, function (option, index) {
+        option.textContent =
+          index === 0
+            ? t("allSeverities") + " (" + (els.severity.options.length - 1) + ")"
+            : severityLabel(option.value);
+      });
+    }
+  }
+
+  function applyLanguage() {
+    document.documentElement.lang = lang;
+    document.title = t("pageTitle");
+
+    each("[data-i18n]", function (node) {
+      node.textContent = t(node.getAttribute("data-i18n"));
+    });
+    each("[data-i18n-html]", function (node) {
+      node.innerHTML = t(node.getAttribute("data-i18n-html"));
+    });
+    each("[data-i18n-placeholder]", function (node) {
+      node.setAttribute("placeholder", t(node.getAttribute("data-i18n-placeholder")));
+    });
+    each("[data-i18n-aria-label]", function (node) {
+      node.setAttribute("aria-label", t(node.getAttribute("data-i18n-aria-label")));
+    });
+
+    if (els.langButtons) {
+      els.langButtons.forEach(function (button) {
+        button.setAttribute("aria-pressed", String(button.getAttribute("data-lang") === lang));
+      });
+    }
+
+    refreshSelectLabels();
+    renderHeader();
+    renderFindings();
+
+    if (els.askSubmit && !asking) {
+      els.askSubmit.textContent = t("askButton");
+    }
+    if (els.answer) {
+      els.answer.lang = lang;
+    }
+  }
+
   /* ---------- filters ---------- */
 
   function uniqueValues(key) {
@@ -166,13 +410,13 @@
     return values;
   }
 
-  function fillSelect(select, values, allLabel, sortFn) {
+  function fillSelect(select, values, allLabel, sortFn, labelFn) {
     var sorted = values.slice();
     if (sortFn) sorted.sort(sortFn);
     sorted.forEach(function (value) {
       var option = document.createElement("option");
       option.value = value;
-      option.textContent = value;
+      option.textContent = labelFn ? labelFn(value) : value;
       select.appendChild(option);
     });
     select.options[0].textContent = allLabel + " (" + sorted.length + ")";
@@ -224,14 +468,22 @@
   function documentLink(finding) {
     var label =
       '<span class="doc-name">' + escapeHtml(finding.document) + "</span>" +
-      (finding.page ? ' <span class="doc-page">· p. ' + escapeHtml(finding.page) + "</span>" : "");
+      (finding.page
+        ? ' <span class="doc-page">· ' +
+          escapeHtml(t("pageShort")) +
+          " " +
+          escapeHtml(finding.page) +
+          "</span>"
+        : "");
     if (!finding.source_url) {
       return '<span class="doc-link">' + label + "</span>";
     }
     return (
       '<a class="doc-link" href="' +
       escapeHtml(finding.source_url) +
-      '" target="_blank" rel="noopener noreferrer" title="Open source document">' +
+      '" target="_blank" rel="noopener noreferrer" title="' +
+      escapeHtml(t("openSource")) +
+      '">' +
       label +
       ' <span aria-hidden="true">↗</span></a>'
     );
@@ -241,11 +493,12 @@
     var claim = String(finding.claim || "");
     if (claim.length > 240) claim = claim.slice(0, 239) + "…";
     var question =
-      'About this finding: "' +
+      t("askFindingPrefix") +
+      '"' +
       claim +
       '" (' +
       finding.document +
-      (finding.page ? ", p. " + finding.page : "") +
+      (finding.page ? ", " + t("pageShort") + " " + finding.page : "") +
       ")";
     var target = els.ask || els.askForm;
     if (target && target.scrollIntoView) {
@@ -258,19 +511,19 @@
   }
 
   function findingCard(finding) {
-    var severity = SEVERITY_LABEL[finding.severity] ? finding.severity : "medium";
+    var severity = SEVERITY_KEY[finding.severity] ? finding.severity : "medium";
     var article = document.createElement("article");
     article.className = "finding";
     article.innerHTML =
       '<div class="finding-top">' +
-      '<span class="sev sev-' + severity + '">' + escapeHtml(SEVERITY_LABEL[severity]) + "</span>" +
+      '<span class="sev sev-' + severity + '">' + escapeHtml(severityLabel(severity)) + "</span>" +
       '<span class="cat">' + escapeHtml(finding.category) + "</span>" +
       documentLink(finding) +
       "</div>" +
       '<h2 class="claim">' + highlight(finding.claim) + "</h2>" +
       (finding.quote ? '<blockquote class="quote">' + highlight(finding.quote) + "</blockquote>" : "") +
       (finding.explanation ? '<p class="explanation">' + highlight(finding.explanation) + "</p>" : "") +
-      '<button type="button" class="ask-finding">Ask about this finding</button>';
+      '<button type="button" class="ask-finding">' + escapeHtml(t("askFinding")) + "</button>";
 
     article.querySelector(".ask-finding").addEventListener("click", function () {
       askAboutFinding(finding);
@@ -296,21 +549,27 @@
 
     if (FINDINGS.length === 0) {
       els.empty.hidden = false;
-      els.emptyTitle.textContent = "No findings yet";
-      els.emptyCopy.innerHTML =
-        "Run the analysis engine to generate <code>analysis/findings.json</code>, then rebuild this report.";
+      els.emptyTitle.textContent = t("emptyTitle");
+      els.emptyCopy.innerHTML = t("emptyCopy");
     } else if (visible.length === 0) {
       els.empty.hidden = false;
-      els.emptyTitle.textContent = "No findings match these filters";
-      els.emptyCopy.textContent = "Try a broader search or clear the category and severity filters.";
+      els.emptyTitle.textContent = t("noMatchTitle");
+      els.emptyCopy.textContent = t("noMatchCopy");
     } else {
       els.empty.hidden = true;
     }
 
     els.resultCount.textContent =
       FINDINGS.length === 0
-        ? "0 findings"
-        : visible.length + " of " + FINDINGS.length + " finding" + (FINDINGS.length === 1 ? "" : "s");
+        ? t("zeroFindings")
+        : t("resultCount")
+            .replace("{visible}", String(visible.length))
+            .replace("{total}", String(FINDINGS.length))
+            .replace("{s}", FINDINGS.length === 1 ? "" : "s");
+
+    if (els.tabCount) {
+      els.tabCount.textContent = FINDINGS.length ? String(FINDINGS.length) : "";
+    }
   }
 
   function clearFilters() {
@@ -331,7 +590,9 @@
 
   function questionEcho(question) {
     return (
-      '<p class="answer-q"><span class="answer-q-label">Q:</span> ' +
+      '<p class="answer-q"><span class="answer-q-label">' +
+      escapeHtml(t("answerQLabel")) +
+      "</span> " +
       escapeHtml(question) +
       "</p>"
     );
@@ -353,15 +614,18 @@
   function showLoading(question) {
     showAnswer(
       question,
-      '<p class="answer-loading">Reading the full corpus… usually 30–60 seconds. ' +
-        '<span class="answer-elapsed">0s elapsed</span></p>',
+      '<p class="answer-loading">' +
+        escapeHtml(t("loading")) +
+        ' <span class="answer-elapsed">' +
+        escapeHtml(t("elapsed").replace("{n}", "0")) +
+        "</span></p>",
       "loading"
     );
   }
 
   function updateElapsed(seconds) {
     var node = els.answer.querySelector(".answer-elapsed");
-    if (node) node.textContent = seconds + "s elapsed";
+    if (node) node.textContent = t("elapsed").replace("{n}", String(seconds));
   }
 
   function showError(question, message) {
@@ -370,7 +634,7 @@
 
   function setAsking(value) {
     els.askSubmit.disabled = value;
-    els.askSubmit.textContent = value ? "Asking…" : "Ask";
+    els.askSubmit.textContent = t(value ? "askingButton" : "askButton");
     if (els.askInput) els.askInput.disabled = value;
     if (els.askForm) {
       if (value) {
@@ -405,6 +669,7 @@
     if (asking) return;
     asking = true;
 
+    var requestLang = lang;
     var startedAt = Date.now();
     var timedOut = false;
     var controller = typeof AbortController === "function" ? new AbortController() : null;
@@ -426,7 +691,7 @@
     var options = {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ question: question })
+      body: JSON.stringify({ question: question, lang: requestLang })
     };
     if (controller) options.signal = controller.signal;
 
@@ -461,32 +726,90 @@
       })
       .catch(function (error) {
         if (timedOut || (error && error.name === "AbortError")) {
-          showError(question, "The answer took too long. Try again, or ask a narrower question.");
+          showError(question, t("errorTimeout"));
           return;
         }
         var kind = error && error.askKind;
         if (kind === "rate") {
-          showError(question, "Too many questions right now. Wait a minute and try again.");
+          showError(question, t("errorRate"));
         } else if (kind === "service") {
-          showError(
-            question,
-            "The question service is temporarily unavailable. Try again in a moment."
-          );
+          showError(question, t("errorService"));
         } else if (kind === "backend" || error instanceof TypeError) {
-          showError(question, BACKEND_HINT);
+          showError(question, t("backendHint"));
         } else if (kind === "empty") {
-          showError(question, "No answer came back. Try rephrasing the question.");
+          showError(question, t("errorEmpty"));
         } else {
-          showError(question, "Something went wrong. Try again.");
+          showError(question, t("errorGeneric"));
         }
       })
       .then(finishAsk);
   }
 
+  /* ---------- tabs ---------- */
+
+  function initTabs() {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+    if (tabs.length === 0) return;
+    var panels = { ask: byId("panel-ask"), browse: byId("panel-browse") };
+    var storageKey = "aguas-claras-tab";
+
+    function activate(name, focus) {
+      tabs.forEach(function (tab) {
+        var selected = tab.getAttribute("data-tab") === name;
+        tab.setAttribute("aria-selected", selected ? "true" : "false");
+        tab.tabIndex = selected ? 0 : -1;
+        if (selected && focus) tab.focus();
+      });
+      Object.keys(panels).forEach(function (key) {
+        if (panels[key]) panels[key].hidden = key !== name;
+      });
+      try {
+        window.localStorage.setItem(storageKey, name);
+      } catch (error) {
+        /* storage blocked: tabs still work for this visit */
+      }
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", "#" + name);
+      }
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        activate(tab.getAttribute("data-tab"));
+      });
+      tab.addEventListener("keydown", function (event) {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        var index = tabs.indexOf(tab);
+        var delta = event.key === "ArrowRight" ? 1 : tabs.length - 1;
+        var next = tabs[(index + delta) % tabs.length];
+        activate(next.getAttribute("data-tab"), true);
+      });
+    });
+
+    window.addEventListener("hashchange", function () {
+      var match = window.location.hash.match(/^#(ask|browse)$/);
+      if (match) activate(match[1]);
+    });
+
+    var initial = (window.location.hash.match(/^#(ask|browse)$/) || [])[1];
+    if (!initial) {
+      try {
+        initial = window.localStorage.getItem(storageKey);
+      } catch (error) {
+        initial = null;
+      }
+    }
+    activate(initial === "browse" ? "browse" : "ask");
+  }
+
   /* ---------- init ---------- */
 
   function init() {
+    lang = storedLang();
+
     els = {
+      langButtons: Array.prototype.slice.call(document.querySelectorAll(".lang-button")),
       tokens: byId("stat-tokens"),
       model: byId("stat-model"),
       date: byId("stat-date"),
@@ -506,18 +829,23 @@
       askInput: byId("ask-input"),
       askSubmit: byId("ask-submit"),
       answer: byId("ask-answer"),
-      ask: byId("ask")
+      ask: byId("ask"),
+      tabCount: byId("tab-count")
     };
 
-    renderHeader();
-
-    fillSelect(els.category, uniqueValues("category"), "All categories", function (a, b) {
+    fillSelect(els.category, uniqueValues("category"), t("allCategories"), function (a, b) {
       return a.localeCompare(b, "es");
     });
     var severities = uniqueValues("severity").sort(function (a, b) {
       return severityRank(a) - severityRank(b);
     });
-    fillSelect(els.severity, severities, "All severities");
+    fillSelect(els.severity, severities, t("allSeverities"), null, severityLabel);
+
+    els.langButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        setLang(button.getAttribute("data-lang"));
+      });
+    });
 
     els.search.addEventListener("input", function (event) {
       state.query = event.target.value;
@@ -544,7 +872,8 @@
       ask(question);
     });
 
-    renderFindings();
+    initTabs();
+    applyLanguage();
   }
 
   if (document.readyState === "loading") {
