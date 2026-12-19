@@ -3,7 +3,7 @@
     "sources":  [
                     {
                         "file":  "CPEUM.pdf",
-                        "title":  "ConstituciÃ³n PolÃ­tica de los Estados Unidos Mexicanos",
+                        "title":  "Constitución Política de los Estados Unidos Mexicanos",
                         "url":  "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
                         "bytes":  3146661,
                         "sha256":  "cefb525ae8dfc97a7da40597d2ee918fe254d4bfce88301ff3c9959ced9e6e65",
@@ -48,7 +48,7 @@
                     },
                     {
                         "file":  "A-Tratado_Aguas_1944.pdf",
-                        "title":  "Tratado entre el Gobierno de los Estados Unidos Mexicanos y el Gobierno de los Estados Unidos de AmÃ©rica de la DistribuciÃ³n de las Aguas Internacionales de los RÃ­os Colorado, Tijuana y Bravo (Tratado de Aguas de 1944)",
+                        "title":  "Tratado entre el Gobierno de los Estados Unidos Mexicanos y el Gobierno de los Estados Unidos de América de la Distribución de las Aguas Internacionales de los Ríos Colorado, Tijuana y Bravo (Tratado de Aguas de 1944)",
                         "url":  "http://cila.gob.mx/tyc/1944.pdf",
                         "bytes":  92657,
                         "sha256":  "2dfa591e7708bc6a7687d1fcc93dd366e04e2a9c4bcfdc15ccc3522306b8edcf",
@@ -58,7 +58,7 @@
                     },
                     {
                         "file":  "A-Acta_323_CILA.pdf",
-                        "title":  "Acta 323 - AmpliaciÃ³n de las medidas de cooperaciÃ³n y adopciÃ³n de un plan binacional de contingencia ante la escasez de agua en la cuenca del RÃ­o Colorado",
+                        "title":  "Acta 323 - Ampliación de las medidas de cooperación y adopción de un plan binacional de contingencia ante la escasez de agua en la cuenca del Río Colorado",
                         "url":  "http://cila.gob.mx/actas/323.pdf",
                         "bytes":  9321092,
                         "sha256":  "74b7e5de133fdac896a7a3514df94eda116c3bcea3a8b290495a2a9f29bc8657",
@@ -68,7 +68,7 @@
                     },
                     {
                         "file":  "A-NOM-011-CONAGUA-2015.pdf",
-                        "title":  "NOM-011-CONAGUA-2015, ConservaciÃ³n del recurso agua - Que establece las especificaciones y el mÃ©todo para determinar la disponibilidad media anual de las aguas nacionales",
+                        "title":  "NOM-011-CONAGUA-2015, Conservación del recurso agua - Que establece las especificaciones y el método para determinar la disponibilidad media anual de las aguas nacionales",
                         "url":  "https://www.gob.mx/cms/uploads/attachment/file/110530/NOM_011_CONAGUA_2015.pdf",
                         "bytes":  284790,
                         "sha256":  "c0bbf3c5b66017ef11937c6b30ddecfdb773bfab12eb185c3b68f67b2b5ebaaa",
@@ -78,7 +78,7 @@
                     },
                     {
                         "file":  "A-NOM-001-SEMARNAT-2021.pdf",
-                        "title":  "NOM-001-SEMARNAT-2021, Que establece los lÃ­mites permisibles de contaminantes en las descargas de aguas residuales en cuerpos receptores propiedad de la naciÃ³n",
+                        "title":  "NOM-001-SEMARNAT-2021, Que establece los límites permisibles de contaminantes en las descargas de aguas residuales en cuerpos receptores propiedad de la nación",
                         "url":  "https://platiica.economia.gob.mx/wp-content/uploads/sites/2/PDF_Normas_Publicas/001semarnat2021.pdf",
                         "bytes":  518369,
                         "sha256":  "cd84709ee92dd827bfd52f59333e09377cb59132af1a1be0b91bd41c68198dbe",
@@ -98,7 +98,7 @@
                     },
                     {
                         "file":  "B-Constitucion_BC.pdf",
-                        "title":  "ConstituciÃ³n PolÃ­tica del Estado Libre y Soberano de Baja California",
+                        "title":  "Constitución Política del Estado Libre y Soberano de Baja California",
                         "url":  "https://www.congresobc.gob.mx/Documentos/ProcesoParlamentario/Leyes/TOMO_I/20200214_CONSTBC.PDF",
                         "bytes":  1908767,
                         "sha256":  "b63989938538600581be49c2a122db55128f9e35e99ffd545b2f51d704b4f42b",
@@ -118,7 +118,7 @@
                     },
                     {
                         "file":  "B-Tesis_publicacion_semanal_2025-08-01.pdf",
-                        "title":  "Tesis publicadas en el SJF (semana 01/08/2025) - incluye tesis sobre corte de suministro de agua potable de uso domÃ©stico",
+                        "title":  "Tesis publicadas en el SJF (semana 01/08/2025) - incluye tesis sobre corte de suministro de agua potable de uso doméstico",
                         "url":  "https://scjn.gob.mx/sites/default/files/comunicacion_digital/2025-08/Tesis_publicacion_semanal_01_08_2025.pdf",
                         "bytes":  919718,
                         "sha256":  "009df612cf265abeb23d281949492b080cef617dd68bb310824f8257fc914363",
@@ -128,7 +128,7 @@
                     },
                     {
                         "file":  "B-Precedentes_Tesis_Pleno_2026-03.pdf",
-                        "title":  "Precedentes y tesis relevantes del Pleno de la SCJN (marzo 2026) - incluye tesis en materia de agua potable y minerÃ­a y agua",
+                        "title":  "Precedentes y tesis relevantes del Pleno de la SCJN (marzo 2026) - incluye tesis en materia de agua potable y minería y agua",
                         "url":  "https://scjn.gob.mx/sites/default/files/comunicacion_digital/2026-04/PRECEDENTES_Y_TESIS_RELEVANTES_MARZO_2026.pdf",
                         "bytes":  483502,
                         "sha256":  "7806cd202cd05cc332ace025363573b56256f73375a51683ee96037b7f604e21",

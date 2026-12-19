@@ -46,6 +46,67 @@
       .replace(/'/g, "&#39;");
   }
 
+  /* Folds text while remembering where each folded character came from, so
+     matches found in the folded string can be mapped back to the original. */
+  function foldWithMap(value) {
+    var text = String(value == null ? "" : value);
+    var folded = "";
+    var map = [];
+    for (var i = 0; i < text.length; i++) {
+      var part = text
+        .charAt(i)
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+      for (var j = 0; j < part.length; j++) {
+        folded += part.charAt(j);
+        map.push(i);
+      }
+    }
+    return { text: text, folded: folded, map: map };
+  }
+
+  function highlight(value) {
+    var raw = String(value == null ? "" : value);
+    var tokens = queryTokens();
+    if (!tokens.length) return escapeHtml(raw);
+
+    var mapped = foldWithMap(raw);
+    var ranges = [];
+    tokens.forEach(function (token) {
+      var from = 0;
+      while (from <= mapped.folded.length - token.length) {
+        var at = mapped.folded.indexOf(token, from);
+        if (at === -1) break;
+        ranges.push([mapped.map[at], mapped.map[at + token.length - 1] + 1]);
+        from = at + token.length;
+      }
+    });
+    if (!ranges.length) return escapeHtml(raw);
+
+    ranges.sort(function (a, b) {
+      return a[0] - b[0] || a[1] - b[1];
+    });
+    var merged = [];
+    ranges.forEach(function (range) {
+      var last = merged[merged.length - 1];
+      if (last && range[0] <= last[1]) {
+        if (range[1] > last[1]) last[1] = range[1];
+      } else {
+        merged.push([range[0], range[1]]);
+      }
+    });
+
+    var html = "";
+    var cursor = 0;
+    merged.forEach(function (range) {
+      html += escapeHtml(raw.slice(cursor, range[0]));
+      html += "<mark>" + escapeHtml(raw.slice(range[0], range[1])) + "</mark>";
+      cursor = range[1];
+    });
+    return html + escapeHtml(raw.slice(cursor));
+  }
+
   function formatNumber(value) {
     if (typeof value !== "number" || !isFinite(value)) return "—";
     return new Intl.NumberFormat("en-US").format(Math.round(value));
@@ -75,10 +136,15 @@
       tokens == null ? "—" : (META.tokens_approx ? "≈ " : "") + formatNumber(tokens);
     els.model.textContent = META.model || "subq-savant-1.4";
     els.date.textContent = formatDate(META.run_date);
-    els.documents.textContent =
-      typeof META.documents === "number" && META.documents > 0
-        ? String(META.documents)
-        : String(new Set(FINDINGS.map(function (f) { return f.document; })).size || "—");
+    var sources = Array.isArray(DATA.sources) ? DATA.sources : [];
+    if (sources.length) {
+      els.documents.textContent = String(sources.length);
+    } else if (typeof META.documents === "number" && META.documents > 0) {
+      els.documents.textContent = String(META.documents);
+    } else {
+      els.documents.textContent =
+        String(new Set(FINDINGS.map(function (f) { return f.document; })).size || "—");
+    }
 
     if (META.fixture) {
       els.fixtureBanner.hidden = false;
@@ -112,21 +178,45 @@
     select.options[0].textContent = allLabel + " (" + sorted.length + ")";
   }
 
+  function queryTokens() {
+    if (!state.query) return [];
+    return fold(state.query)
+      .split(/\s+/)
+      .filter(function (token) {
+        return token.length >= 2;
+      });
+  }
+
+  function sourceTitleFor(documentName) {
+    if (!documentName || !Array.isArray(DATA.sources)) return "";
+    for (var i = 0; i < DATA.sources.length; i++) {
+      var source = DATA.sources[i];
+      if (source && (source.file === documentName || source.title === documentName)) {
+        return source.title || "";
+      }
+    }
+    return "";
+  }
+
   function matches(finding) {
     if (state.category && finding.category !== state.category) return false;
     if (state.severity && finding.severity !== state.severity) return false;
-    if (!state.query) return true;
+    var tokens = queryTokens();
+    if (!tokens.length) return true;
     var haystack = fold(
       [
         finding.claim,
         finding.quote,
-        finding.document,
-        finding.category,
         finding.explanation,
+        finding.document,
+        sourceTitleFor(finding.document),
+        finding.category,
         finding.page
       ].join(" \n ")
     );
-    return haystack.indexOf(fold(state.query)) !== -1;
+    return tokens.every(function (token) {
+      return haystack.indexOf(token) !== -1;
+    });
   }
 
   /* ---------- findings ---------- */
@@ -147,6 +237,26 @@
     );
   }
 
+  function askAboutFinding(finding) {
+    var claim = String(finding.claim || "");
+    if (claim.length > 240) claim = claim.slice(0, 239) + "…";
+    var question =
+      'About this finding: "' +
+      claim +
+      '" (' +
+      finding.document +
+      (finding.page ? ", p. " + finding.page : "") +
+      ")";
+    var target = els.ask || els.askForm;
+    if (target && target.scrollIntoView) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    if (els.askInput) {
+      els.askInput.value = question;
+      els.askInput.focus();
+    }
+  }
+
   function findingCard(finding) {
     var severity = SEVERITY_LABEL[finding.severity] ? finding.severity : "medium";
     var article = document.createElement("article");
@@ -157,9 +267,14 @@
       '<span class="cat">' + escapeHtml(finding.category) + "</span>" +
       documentLink(finding) +
       "</div>" +
-      '<h2 class="claim">' + escapeHtml(finding.claim) + "</h2>" +
-      (finding.quote ? '<blockquote class="quote">' + escapeHtml(finding.quote) + "</blockquote>" : "") +
-      (finding.explanation ? '<p class="explanation">' + escapeHtml(finding.explanation) + "</p>" : "");
+      '<h2 class="claim">' + highlight(finding.claim) + "</h2>" +
+      (finding.quote ? '<blockquote class="quote">' + highlight(finding.quote) + "</blockquote>" : "") +
+      (finding.explanation ? '<p class="explanation">' + highlight(finding.explanation) + "</p>" : "") +
+      '<button type="button" class="ask-finding">Ask about this finding</button>';
+
+    article.querySelector(".ask-finding").addEventListener("click", function () {
+      askAboutFinding(finding);
+    });
     return article;
   }
 
@@ -209,54 +324,163 @@
 
   /* ---------- ask ---------- */
 
-  function setAnswer(message, kind) {
-    els.answer.hidden = false;
-    els.answer.className = "answer" + (kind ? " answer-" + kind : "");
-    els.answer.textContent = message;
+  var asking = false;
+  var askTimer = null;
+  var askTimeout = null;
+  var askController = null;
+
+  function questionEcho(question) {
+    return (
+      '<p class="answer-q"><span class="answer-q-label">Q:</span> ' +
+      escapeHtml(question) +
+      "</p>"
+    );
   }
 
-  function setAsking(asking) {
-    els.askSubmit.disabled = asking;
-    els.askSubmit.textContent = asking ? "Asking…" : "Ask";
+  function showAnswer(question, body, kind) {
+    els.answer.hidden = false;
+    els.answer.className = "answer" + (kind ? " answer-" + kind : "");
+    if (kind === "error") {
+      els.answer.setAttribute("role", "alert");
+    } else if (kind === "loading") {
+      els.answer.setAttribute("role", "status");
+    } else {
+      els.answer.removeAttribute("role");
+    }
+    els.answer.innerHTML = questionEcho(question) + body;
+  }
+
+  function showLoading(question) {
+    showAnswer(
+      question,
+      '<p class="answer-loading">Reading the full corpus… usually 30–60 seconds. ' +
+        '<span class="answer-elapsed">0s elapsed</span></p>',
+      "loading"
+    );
+  }
+
+  function updateElapsed(seconds) {
+    var node = els.answer.querySelector(".answer-elapsed");
+    if (node) node.textContent = seconds + "s elapsed";
+  }
+
+  function showError(question, message) {
+    showAnswer(question, '<p class="answer-error-text">' + escapeHtml(message) + "</p>", "error");
+  }
+
+  function setAsking(value) {
+    els.askSubmit.disabled = value;
+    els.askSubmit.textContent = value ? "Asking…" : "Ask";
+    if (els.askInput) els.askInput.disabled = value;
+    if (els.askForm) {
+      if (value) {
+        els.askForm.setAttribute("aria-busy", "true");
+      } else {
+        els.askForm.removeAttribute("aria-busy");
+      }
+    }
+  }
+
+  function finishAsk() {
+    asking = false;
+    if (askTimer) {
+      clearInterval(askTimer);
+      askTimer = null;
+    }
+    if (askTimeout) {
+      clearTimeout(askTimeout);
+      askTimeout = null;
+    }
+    askController = null;
+    setAsking(false);
+  }
+
+  function askError(kind) {
+    var error = new Error(kind);
+    error.askKind = kind;
+    return error;
   }
 
   function ask(question) {
-    setAsking(true);
-    setAnswer("Reading the corpus… this can take a few seconds.", "loading");
+    if (asking) return;
+    asking = true;
 
-    fetch(ASK_ENDPOINT, {
+    var startedAt = Date.now();
+    var timedOut = false;
+    var controller = typeof AbortController === "function" ? new AbortController() : null;
+    askController = controller;
+
+    setAsking(true);
+    showLoading(question);
+    askTimer = setInterval(function () {
+      updateElapsed(Math.floor((Date.now() - startedAt) / 1000));
+    }, 1000);
+
+    if (controller) {
+      askTimeout = setTimeout(function () {
+        timedOut = true;
+        controller.abort();
+      }, 300000);
+    }
+
+    var options = {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ question: question })
-    })
+    };
+    if (controller) options.signal = controller.signal;
+
+    fetch(ASK_ENDPOINT, options)
       .then(function (response) {
+        var status = response.status;
         var contentType = response.headers.get("content-type") || "";
         if (contentType.indexOf("application/json") === -1) {
-          throw new Error("__no_backend__");
+          if (status === 429) throw askError("rate");
+          if (status >= 500) throw askError("service");
+          throw askError("backend");
         }
-        return response.json().then(function (payload) {
-          if (!response.ok) {
-            throw new Error(
-              (payload && payload.error) || "Request failed with HTTP " + response.status + "."
-            );
+        return response.json().then(
+          function (payload) {
+            if (!response.ok) {
+              if (status === 429) throw askError("rate");
+              if (status >= 500) throw askError("service");
+              throw askError("generic");
+            }
+            return payload;
+          },
+          function () {
+            throw askError(status >= 500 ? "service" : "generic");
           }
-          return payload;
-        });
+        );
       })
       .then(function (payload) {
-        setAnswer((payload && payload.answer) || "The model returned an empty answer.");
+        var answer = payload && typeof payload.answer === "string" ? payload.answer.trim() : "";
+        if (!answer) throw askError("empty");
+        showAnswer(question, '<p class="answer-body">' + escapeHtml(answer) + "</p>");
+        if (els.askInput) els.askInput.value = "";
       })
       .catch(function (error) {
-        var message = error && error.message ? error.message : String(error);
-        if (message === "__no_backend__" || error instanceof TypeError) {
-          setAnswer(BACKEND_HINT, "error");
+        if (timedOut || (error && error.name === "AbortError")) {
+          showError(question, "The answer took too long. Try again, or ask a narrower question.");
+          return;
+        }
+        var kind = error && error.askKind;
+        if (kind === "rate") {
+          showError(question, "Too many questions right now. Wait a minute and try again.");
+        } else if (kind === "service") {
+          showError(
+            question,
+            "The question service is temporarily unavailable. Try again in a moment."
+          );
+        } else if (kind === "backend" || error instanceof TypeError) {
+          showError(question, BACKEND_HINT);
+        } else if (kind === "empty") {
+          showError(question, "No answer came back. Try rephrasing the question.");
         } else {
-          setAnswer("No se pudo obtener respuesta. " + message, "error");
+          showError(question, "Something went wrong. Try again.");
         }
       })
-      .then(function () {
-        setAsking(false);
-      });
+      .then(finishAsk);
   }
 
   /* ---------- init ---------- */
@@ -281,7 +505,8 @@
       askForm: byId("ask-form"),
       askInput: byId("ask-input"),
       askSubmit: byId("ask-submit"),
-      answer: byId("ask-answer")
+      answer: byId("ask-answer"),
+      ask: byId("ask")
     };
 
     renderHeader();

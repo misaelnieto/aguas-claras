@@ -20,17 +20,25 @@
         </div>
 
         <h1>Mexican water law, read end to end in one pass.</h1>
-        <p class="tagline">One request · Full corpus · No RAG</p>
+        <p class="tagline">One request · 14 documents · 1.85M tokens · quotes verified in code</p>
         <p class="hero-copy">
-          The full corpus of statutes, the Constitution and the latest DOF decree goes to
-          SubQ Savant in a single request. Every finding below is tied to a document and a
-          page. Native PDF upload exceeds the API request size limit, so the engine sends
-          the full extracted text with page markers: every page included.
+          Aguas Claras is a findings report over Mexico's water-law corpus. Each card gives
+          a claim, the verbatim quote, the law and page it comes from, and a short
+          explanation. Filter the list below, or ask the full corpus a question.
         </p>
         <p class="hero-copy">
           <strong>Not legal advice.</strong> This is a research tool: findings are model
           output whose quotes were checked in code against the source documents.
         </p>
+        <details class="hero-details">
+          <summary>How the corpus was sent</summary>
+          <p>
+            The full corpus of statutes, the Constitution and the latest DOF decree goes to
+            SubQ Savant in a single request. Native PDF upload exceeds the API request size
+            limit, so the engine sends the full extracted text with page markers: every page
+            included.
+          </p>
+        </details>
 
         <dl class="run-stats" id="run-stats">
           <div class="stat">
@@ -46,7 +54,7 @@
             <dd id="stat-date">—</dd>
           </div>
           <div class="stat">
-            <dt>Documents</dt>
+            <dt>Corpus documents</dt>
             <dd id="stat-documents">—</dd>
           </div>
         </dl>
@@ -65,11 +73,11 @@
 
       <section class="toolbar" aria-label="Filter findings">
         <div class="search-field">
-          <label for="search">Search</label>
+          <label for="search">Filter findings</label>
           <input
             id="search"
             type="search"
-            placeholder="Search claim, quote, explanation…"
+            placeholder="Filter by claim, quote, law, or page…"
             autocomplete="off"
           />
         </div>
@@ -96,7 +104,40 @@
         </div>
       </section>
 
-      <section id="findings" class="findings" aria-label="Findings" aria-live="polite"></section>
+      <p class="toolbar-hint">Filters the findings below. To question the whole corpus, use <a href="#ask">Ask the corpus</a>.</p>
+
+      <section id="ask" class="ask" aria-labelledby="ask-title">
+        <div class="ask-head">
+          <h2 id="ask-title">Ask the corpus</h2>
+          <p>
+            One question, all 14 documents. Answers come in Spanish with document and page
+            citations. Model output, not legal advice.
+          </p>
+        </div>
+
+        <form id="ask-form" class="ask-form" autocomplete="off">
+          <label class="sr-only" for="ask-input">Your question</label>
+          <input
+            id="ask-input"
+            name="question"
+            type="text"
+            maxlength="2000"
+            placeholder="e.g. What does the law say about concessions in overexploited aquifers?"
+          />
+          <button id="ask-submit" class="button button-primary" type="submit">
+            Ask
+          </button>
+        </form>
+
+        <div id="ask-answer" class="answer" lang="es" hidden aria-live="polite"></div>
+        <p class="ask-hint">
+          Requires the <code>/api/ask</code> backend (Vercel or <code>vercel dev</code>).
+          The API key never reaches the browser. Not legal advice: verify every citation
+          against the official text.
+        </p>
+      </section>
+
+      <section id="findings" class="findings" lang="es" aria-label="Findings" aria-live="polite"></section>
 
       <section id="empty" class="empty" hidden>
         <div class="empty-mark" aria-hidden="true">≈</div>
@@ -108,38 +149,6 @@
         <button id="empty-clear" class="button button-ghost" type="button" hidden>
           Clear filters
         </button>
-      </section>
-
-      <section class="ask" aria-labelledby="ask-title">
-        <div class="ask-head">
-          <h2 id="ask-title">Ask the corpus</h2>
-          <p>
-            A question goes to the same full corpus on the server. Answers come back in
-            Spanish with document and page citations. Answers are model output, not legal
-            advice.
-          </p>
-        </div>
-
-        <form id="ask-form" class="ask-form" autocomplete="off">
-          <label class="sr-only" for="ask-input">Your question</label>
-          <input
-            id="ask-input"
-            name="question"
-            type="text"
-            maxlength="2000"
-            placeholder="¿Qué dice la ley sobre concesiones en acuíferos sobreexplotados?"
-          />
-          <button id="ask-submit" class="button button-primary" type="submit">
-            Ask
-          </button>
-        </form>
-
-        <div id="ask-answer" class="answer" hidden aria-live="polite"></div>
-        <p class="ask-hint">
-          Requires the <code>/api/ask</code> backend (Vercel or <code>vercel dev</code>).
-          The API key never reaches the browser. Not legal advice: verify every citation
-          against the official text.
-        </p>
       </section>
     </main>
 
