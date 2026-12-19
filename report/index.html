@@ -20,11 +20,16 @@
         </div>
 
         <h1>Mexican water law, read end to end in one pass.</h1>
-        <p class="tagline">One request · No chunking · No RAG</p>
+        <p class="tagline">One request · Full corpus · No RAG</p>
         <p class="hero-copy">
           The full corpus of statutes, the Constitution and the latest DOF decree goes to
           SubQ Savant in a single request. Every finding below is tied to a document and a
-          page.
+          page. Native PDF upload exceeds the API request size limit, so the engine sends
+          the full extracted text with page markers: every page included.
+        </p>
+        <p class="hero-copy">
+          <strong>Not legal advice.</strong> This is a research tool: findings are model
+          output whose quotes were checked in code against the source documents.
         </p>
 
         <dl class="run-stats" id="run-stats">
@@ -110,7 +115,8 @@
           <h2 id="ask-title">Ask the corpus</h2>
           <p>
             A question goes to the same full corpus on the server. Answers come back in
-            Spanish with document and page citations.
+            Spanish with document and page citations. Answers are model output, not legal
+            advice.
           </p>
         </div>
 
@@ -131,7 +137,8 @@
         <div id="ask-answer" class="answer" hidden aria-live="polite"></div>
         <p class="ask-hint">
           Requires the <code>/api/ask</code> backend (Vercel or <code>vercel dev</code>).
-          The API key never reaches the browser.
+          The API key never reaches the browser. Not legal advice: verify every citation
+          against the official text.
         </p>
       </section>
     </main>
@@ -142,7 +149,10 @@
         Contextmaxxing Competition.
       </p>
       <p class="footer-muted">
-        Findings are model output with verified quotes; they are not legal advice.
+        Aguas Claras is not a law firm and does not provide legal advice. Findings and
+        answers are model output whose quotes were mechanically verified against the
+        source documents; they can still be wrong or incomplete. Always check the cited
+        page in the official text and consult a qualified lawyer before acting.
       </p>
     </footer>
 
