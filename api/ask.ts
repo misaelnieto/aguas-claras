@@ -126,7 +126,7 @@ function buildCorpusContext(raw: string): string {
   return context;
 }
 
-export default async function handler(request: Request): Promise<Response> {
+export async function POST(request: Request): Promise<Response> {
   if (request.method !== "POST") {
     return json(405, {
       error: 'Method not allowed. Use POST with a JSON body: { "question": "..." }.',
