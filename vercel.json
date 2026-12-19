@@ -5,7 +5,7 @@
   "outputDirectory": "report",
   "functions": {
     "api/ask.ts": {
-      "maxDuration": 60,
+      "maxDuration": 300,
       "includeFiles": "analysis/corpus-text.json"
     }
   },

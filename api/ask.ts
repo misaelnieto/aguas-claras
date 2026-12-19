@@ -13,9 +13,9 @@ const SUBQ_BASE_URL = "https://api.subq.ai/v1";
 const SUBQ_MODEL = "subq-savant-1.4";
 const MAX_QUESTION_CHARS = 2000;
 const MAX_OUTPUT_TOKENS = 800;
-// Safety cap only: the current corpus is ~2.9M characters.
-const MAX_CONTEXT_CHARS = 3_500_000;
-const UPSTREAM_TIMEOUT_MS = 45_000;
+// Safety cap only: the current corpus is ~6.2M characters.
+const MAX_CONTEXT_CHARS = 7_000_000;
+const UPSTREAM_TIMEOUT_MS = 285_000;
 
 interface CorpusDocument {
   file?: string;
@@ -212,7 +212,7 @@ export default async function handler(request: Request): Promise<Response> {
         model: SUBQ_MODEL,
         messages,
         max_tokens: MAX_OUTPUT_TOKENS,
-        temperature: 0.1,
+        reasoning_effort: "low",
       }),
       signal: controller.signal,
     });
